@@ -312,3 +312,16 @@ function getWeekdayName(date) {
     timeZone: "UTC",
   });
 }
+
+// Convert daily forecast arrays into individual day objects.
+function parseDailyForecast(daily) {
+  return daily.time.map((date, index) => {
+    return {
+      date: date,
+      weatherCode: daily.weather_code[index],
+      maxTemperature: daily.temperature_2m_max[index],
+      minTemperature: daily.temperature_2m_min[index],
+      precipitation: daily.precipitation_probability_max[index],
+    };
+  });
+}
