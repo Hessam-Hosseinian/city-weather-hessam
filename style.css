@@ -357,3 +357,38 @@ button:focus-visible {
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
+
+/* Forecast weekday */
+.forecast-day {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Forecast weather condition icon */
+.forecast-icon {
+  font-size: 36px;
+}
+
+/* Maximum daily temperature */
+.forecast-max {
+  font-size: 20px;
+  font-weight: 700;
+  direction: ltr;
+}
+
+/* Minimum daily temperature */
+.forecast-min {
+  color: var(--muted);
+  font-size: 14px;
+  direction: ltr;
+}
+
+/* Daily precipitation probability */
+.forecast-rain {
+  width: 100%;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--primary);
+  font-size: 13px;
+}
