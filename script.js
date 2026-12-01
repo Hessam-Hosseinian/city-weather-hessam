@@ -304,3 +304,11 @@ function applyWeatherTheme(isDay) {
 // Seven-day forecast elements.
 const forecastSection = document.getElementById("forecast-section");
 const forecastList = document.getElementById("forecast-list");
+
+// Convert a forecast date to its Persian weekday name.
+function getWeekdayName(date) {
+  return new Date(date).toLocaleDateString("fa-IR", {
+    weekday: "long",
+    timeZone: "UTC",
+  });
+}
