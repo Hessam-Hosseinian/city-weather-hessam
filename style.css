@@ -541,35 +541,43 @@ a:focus-visible {
 
 /* Responsive layout for screens narrower than 600px */
 @media (width < 600px) {
+  /* Reduce side padding to leave room for the search field. */
   #search-button {
     padding-inline: var(--space-4);
   }
 
+  /* Reduce the card inset on narrow screens. */
   .weather-card {
     padding: var(--space-4);
   }
 
+  /* Close the gap between the summary and the icon. */
   .weather-header {
     gap: var(--space-2);
     margin-block-end: var(--space-3);
   }
 
+  /* Keep the city heading compact while allowing it to wrap. */
   #city-name {
     font-size: 1.125rem;
   }
 
+  /* Keep the three weather metrics in one compact row. */
   .weather-details {
     gap: var(--space-2);
   }
 
+  /* Scale metric values to fit narrow columns. */
   .detail strong {
     font-size: 1rem;
   }
 
+  /* Set the forecast grid for this viewport range. */
   .forecast-grid {
     grid-template-columns: 1fr;
   }
 
+  /* Adjust the forecast card layout for the available width. */
   .forecast-card {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) 24px repeat(2, minmax(0, 1fr)) minmax(0, 1.15fr);
@@ -577,14 +585,17 @@ a:focus-visible {
     padding: var(--space-3) var(--space-2);
   }
 
+  /* Reduce the size of the forecast icon. */
   .forecast-icon {
     font-size: 24px;
   }
 
+  /* Scale forecast highs to fit their columns. */
   .forecast-max {
     font-size: 16px;
   }
 
+  /* Adjust precipitation labels for compact forecast cards. */
   .forecast-rain {
     width: auto;
     margin-block-start: 0;
@@ -610,30 +621,37 @@ a:focus-visible {
 
 /* Compact forecast layout for medium-sized screens */
 @media (600px <= width < 900px) {
+  /* Set the forecast grid for this viewport range. */
   .forecast-grid {
     gap: 6px;
   }
 
+  /* Adjust the forecast card layout for the available width. */
   .forecast-card {
     padding: 14px 4px;
   }
 
+  /* Scale weekday labels for compact forecast columns. */
   .forecast-day {
     font-size: 12px;
   }
 
+  /* Reduce the size of the forecast icon. */
   .forecast-icon {
     font-size: 26px;
   }
 
+  /* Scale forecast highs to fit their columns. */
   .forecast-max {
     font-size: 14px;
   }
 
+  /* Scale forecast lows to fit their columns. */
   .forecast-min {
     font-size: 12px;
   }
 
+  /* Adjust precipitation labels for compact forecast cards. */
   .forecast-rain {
     font-size: 11px;
   }
@@ -644,6 +662,7 @@ a:focus-visible {
   /* Remove decorative transitions without hiding state changes. */
   #city-input,
   #search-button,
+  /* Reduce the card inset on narrow screens. */
   .weather-card {
     transition: none;
   }

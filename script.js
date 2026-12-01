@@ -345,6 +345,7 @@ function getWeekdayName(date) {
 
 // Convert daily forecast arrays into individual day objects.
 function parseDailyForecast(daily) {
+  // Read each measurement from the same index as its date.
   return daily.time.map((date, index) => {
     return {
       date: date,
@@ -425,6 +426,7 @@ function renderForecast(data) {
 
   forecastList.replaceChildren();
 
+  // Append each day in chronological order.
   days.forEach((day, index) => {
     const card = createForecastCard(day, index);
 
@@ -475,6 +477,7 @@ function isForecastDataValid(data) {
     );
   });
 
+  // Require one entry per day in every measurement array.
   const dailyMeasurements = [
     daily.weather_code,
     daily.temperature_2m_max,
@@ -772,6 +775,7 @@ function createRecentCityButton(city) {
 
   button.disabled = searchButton.disabled;
 
+  // Ignore shortcuts while a weather request is in progress.
   button.addEventListener("click", async () => {
     if (searchButton.disabled) {
       return;
