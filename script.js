@@ -102,3 +102,26 @@ function selectCity(city) {
 
   showMessage(`${city.name} انتخاب شد.`);
 }
+
+// Create a selectable city result element.
+function createCityItem(city) {
+  const item = document.createElement("li");
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "city-item";
+
+  const name = document.createElement("strong");
+  name.textContent = city.name;
+
+  const location = document.createElement("span");
+  location.textContent = [city.admin1, city.country].filter(Boolean).join("، ");
+
+  button.append(name, location);
+
+  button.addEventListener("click", () => selectCity(city));
+
+  item.appendChild(button);
+
+  return item;
+}
