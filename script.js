@@ -407,3 +407,21 @@ const CACHE_PREFIX = "weather:";
 function getCacheKey(city) {
   return `${CACHE_PREFIX}${city.latitude}:${city.longitude}`;
 }
+
+// Store weather data along with its retrieval timestamp.
+function saveWeatherCache(city, data) {
+  if (USE_MOCK_DATA) {
+    return;
+  }
+
+  const cacheEntry = {
+    timestamp: Date.now(),
+    data: data,
+  };
+
+  try {
+    localStorage.setItem(getCacheKey(city), JSON.stringify(cacheEntry));
+  } catch (error) {
+    console.warn("Unable to save weather cache.", error);
+  }
+}
