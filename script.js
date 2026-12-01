@@ -689,16 +689,9 @@ function saveTemperatureUnit() {
 // Temperature unit toggle element.
 const unitToggle = document.getElementById("unit-toggle");
 
-// Update the button label according to the selected unit.
+// Expose the selected temperature unit through the switch state.
 function updateUnitToggle() {
-  unitToggle.textContent = temperatureUnit === "C" ? "°C → °F" : "°F → °C";
-
-  unitToggle.setAttribute(
-    "aria-label",
-    temperatureUnit === "C"
-      ? "تغییر واحد دما به فارنهایت"
-      : "تغییر واحد دما به سلسیوس",
-  );
+  unitToggle.setAttribute("aria-checked", String(temperatureUnit === "F"));
 }
 
 updateUnitToggle();

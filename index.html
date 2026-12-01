@@ -67,11 +67,21 @@
           <div class="weather-summary">
             <h2 id="city-name" tabindex="-1"></h2>
             <div class="temperature">
-              <div class="temperature-reading">
-                <span id="current-temperature"></span>
-                <button type="button" id="unit-toggle">°C / °F</button>
+              <span id="current-temperature"></span>
+              <div class="temperature-meta">
+                <p id="weather-description"></p>
+                <button
+                  type="button"
+                  id="unit-toggle"
+                  role="switch"
+                  aria-label="نمایش دما به فارنهایت"
+                  aria-checked="false"
+                  dir="ltr"
+                >
+                  <span class="unit-option" aria-hidden="true">°C</span>
+                  <span class="unit-option" aria-hidden="true">°F</span>
+                </button>
               </div>
-              <p id="weather-description"></p>
             </div>
           </div>
           <span id="weather-icon" aria-hidden="true"></span>

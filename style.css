@@ -925,7 +925,6 @@ a:focus-visible {
 
 /* Weather condition description */
 #weather-description {
-  margin-block-start: var(--space-2);
   font-size: 1rem;
   font-weight: 600;
 }
@@ -965,31 +964,93 @@ a:focus-visible {
   overflow-wrap: anywhere;
 }
 
-/* Keep the unit control beside the temperature when the card has room. */
-.temperature-reading {
+/* Keep the unit switch close to the reading without taking space from the number. */
+.temperature-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  margin-block-start: var(--space-2);
   gap: var(--space-2) var(--space-3);
 }
 
-/* Celsius and Fahrenheit toggle button */
+/*
+ * Temperature switch adapted from Subaashbala's Uiverse switch.
+ * https://uiverse.io/Subaashbala/quiet-ape-66
+ * MIT License
+ * Copyright (c) 2026 Subaashbala (Subaash)
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
 #unit-toggle {
+  --unit-inset: 4px;
+  --unit-fill: var(--primary);
+  --unit-active-text: var(--surface);
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-columns: repeat(2, 1fr);
+  place-items: center;
+  inline-size: 88px;
   min-block-size: 44px;
-  padding: var(--space-1) var(--space-2);
+  padding: var(--unit-inset);
   font-size: 0.875rem;
+  font-weight: 700;
   white-space: nowrap;
   background: var(--weather-detail);
   border: 1px solid var(--weather-stroke);
   color: inherit;
-  border-radius: var(--radius-small);
+  border-radius: 999px;
   cursor: pointer;
-  direction: ltr;
+}
+
+/* Use a light indicator against the dark weather card. */
+.night #unit-toggle {
+  --unit-fill: #d7eaff;
+  --unit-active-text: var(--night-surface);
+}
+
+/* Highlight the selected half with the Uiverse-style sliding thumb. */
+#unit-toggle::before {
+  position: absolute;
+  z-index: -1;
+  inset: var(--unit-inset) auto var(--unit-inset) var(--unit-inset);
+  inline-size: calc(50% - var(--unit-inset));
+  border-radius: inherit;
+  background: var(--unit-fill);
+  content: "";
+  transition: transform 260ms cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+/* Move from Celsius on the left to Fahrenheit on the right. */
+#unit-toggle[aria-checked="true"]::before {
+  transform: translateX(100%);
+}
+
+/* Contrast the selected unit with its filled background. */
+#unit-toggle[aria-checked="false"] .unit-option:first-child,
+#unit-toggle[aria-checked="true"] .unit-option:last-child {
+  color: var(--unit-active-text);
 }
 
 /* Give the unit control feedback in both weather themes. */
 #unit-toggle:hover {
-  background: color-mix(in srgb, currentColor 10%, transparent);
+  border-color: currentColor;
 }
 
 /* Cached weather data status */
@@ -1290,6 +1351,7 @@ a:focus-visible {
   .city-item,
   .city-item::after,
   .recent-city,
+  #unit-toggle::before,
   .weather-card {
     transition: none;
   }
