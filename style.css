@@ -12,3 +12,10 @@
   --border: #e2e8f0;
   --radius: 16px;
 }
+
+/* Reset default browser styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
