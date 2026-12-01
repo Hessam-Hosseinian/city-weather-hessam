@@ -415,6 +415,15 @@ function createForecastCard(day, index) {
   rainValue.dir = "ltr";
   rain.append(rainValue);
 
+  if (Number.isFinite(day.precipitation) && day.precipitation >= 0 && day.precipitation <= 100) {
+    const rainMeter = document.createElement("meter");
+    rainMeter.className = "forecast-rain-meter";
+    rainMeter.max = 100;
+    rainMeter.value = day.precipitation;
+    rainMeter.setAttribute("aria-hidden", "true");
+    rain.append(rainMeter);
+  }
+
   card.append(dayName, icon, maxTemperature, minTemperature, rain);
 
   return card;

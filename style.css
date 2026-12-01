@@ -787,6 +787,11 @@ a:focus-visible {
   display: none;
 }
 
+/* Reveal the forecast once with the selected city's weather. */
+#forecast-section:not([hidden]) {
+  animation: panel-enter 340ms 80ms ease-out both;
+}
+
 /* Seven-day forecast heading */
 #forecast-section h2 {
   font-size: 1.25rem;
@@ -819,7 +824,7 @@ a:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
   min-inline-size: 0;
   padding: var(--space-4) var(--space-2);
   text-align: center;
@@ -831,7 +836,7 @@ a:focus-visible {
 /* Give the first day a subtle anchor without changing the grid. */
 .forecast-card:first-child {
   border-color: var(--control-border);
-  background: var(--surface-tint);
+  background: var(--day-surface);
 }
 
 /* Forecast weekday */
@@ -879,6 +884,36 @@ a:focus-visible {
 /* Keep the probability and percent sign together inside the RTL label. */
 .forecast-rain-value {
   white-space: nowrap;
+}
+
+/* Keep the precipitation bar secondary to its text value. */
+.forecast-rain-meter {
+  display: block;
+  direction: ltr;
+  inline-size: min(100%, 4.5rem);
+  block-size: 0.5rem;
+  margin: var(--space-1) auto 0;
+  background: transparent;
+  accent-color: var(--primary);
+}
+
+/* Use the weather palette for the native meter track. */
+.forecast-rain-meter::-webkit-meter-bar {
+  border: 0;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+/* Keep Chromium's precipitation fill readable in both forecast surfaces. */
+.forecast-rain-meter::-webkit-meter-optimum-value {
+  border-radius: 999px;
+  background: var(--primary);
+}
+
+/* Match the precipitation fill in Firefox. */
+.forecast-rain-meter::-moz-meter-bar {
+  border-radius: 999px;
+  background: var(--primary);
 }
 
 /* Recently viewed cities layout */
@@ -1052,6 +1087,7 @@ a:focus-visible {
   .container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) .welcome,
   #search-button:disabled::after,
   #search-results:not([hidden]),
+  #forecast-section:not([hidden]),
   .weather-card:not([hidden]),
   .weather-card:not([hidden]) #weather-icon,
   .welcome-cloud,
