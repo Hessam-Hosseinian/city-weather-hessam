@@ -6,3 +6,15 @@ const FORECAST_API = "https://api.open-meteo.com/v1/forecast";
 // Local mock response paths.
 const MOCK_SEARCH_URL = "./data/search.json";
 const MOCK_FORECAST_URL = "./data/forecast.json";
+
+// Search form elements.
+const searchForm = document.getElementById("search-form");
+const cityInput = document.getElementById("city-input");
+const searchButton = document.getElementById("search-button");
+
+// Application message element.
+const message = document.getElementById("message");
+
+// City search result elements.
+const searchResults = document.getElementById("search-results");
+const cityList = document.getElementById("city-list");
