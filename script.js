@@ -115,6 +115,8 @@ async function selectCity(city) {
     renderForecast(result.data);
     renderCacheStatus(result);
     currentWeatherData = result.data;
+    addRecentCity(city);
+    renderRecentCities();
 
     clearMessage();
   } catch (error) {
