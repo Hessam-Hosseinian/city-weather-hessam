@@ -94,7 +94,7 @@ let selectedCity = null;
 // Fetch and display weather information for the selected city.
 async function selectCity(city) {
   selectedCity = city;
-
+  currentWeatherData = null;
   searchResults.hidden = true;
   cityList.replaceChildren();
 
@@ -114,6 +114,7 @@ async function selectCity(city) {
     renderCurrentWeather(city, result.data);
     renderForecast(result.data);
     renderCacheStatus(result);
+    currentWeatherData = result.data;
 
     clearMessage();
   } catch (error) {
@@ -569,3 +570,6 @@ function formatTemperature(value) {
 
   return `${temperature.toFixed(1)}°${temperatureUnit}`;
 }
+
+// Currently displayed weather response.
+let currentWeatherData = null;
