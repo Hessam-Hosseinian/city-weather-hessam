@@ -66,7 +66,7 @@ input {
   --night-top: #172e47;
   --night-bottom: #28415c;
   --sky-cloud: rgb(255 255 255 / 62%);
-  --sky-particle: rgb(45 98 144 / 33%);
+  --sky-particle: rgb(45 98 144 / 25%);
   position: fixed;
   z-index: -1;
   inset: 0;
@@ -78,7 +78,7 @@ input {
 /* Use a darker sky and brighter silhouettes after sunset. */
 .weather-scene.is-night {
   --sky-cloud: rgb(158 183 206 / 20%);
-  --sky-particle: rgb(174 210 241 / 36%);
+  --sky-particle: rgb(174 210 241 / 28%);
   background: linear-gradient(165deg, var(--night-top), var(--night-bottom) 82%);
 }
 
@@ -238,25 +238,27 @@ body:has(.weather-scene.is-night:not([hidden])) .header p {
   animation: sky-cloud-drift 11s ease-in-out infinite alternate;
 }
 
-/* Repeat offset streaks for drizzle, rain, and thunderstorms. */
+/* Let a wider rain layer travel one repeated tile without exposing an edge. */
 :is(.weather-scene--drizzle, .weather-scene--rain, .weather-scene--showers, .weather-scene--thunder) .weather-scene__effect {
   background-image:
     radial-gradient(ellipse 1px var(--drop) at 20% 18%, var(--sky-particle) 88%, transparent),
     radial-gradient(ellipse 1px var(--drop) at 67% 71%, var(--sky-particle) 88%, transparent);
+  inset: calc(-1 * var(--tile)) -14vh;
   background-size: var(--tile) var(--tile);
-  transform: skewX(-11deg);
-  animation: sky-particles-fall var(--fall-duration) linear infinite;
+  transform: skewX(-9deg);
+  animation: sky-rain-fall var(--fall-duration) linear infinite;
 }
 
 /* Drift layered snowflakes at a slower pace than the rain. */
 :is(.weather-scene--snow, .weather-scene--snow-showers) .weather-scene__effect {
-  --sky-particle: rgb(255 255 255 / 85%);
+  --sky-particle: rgb(255 255 255 / 72%);
   background-image:
     radial-gradient(circle var(--flake) at 14% 20%, var(--sky-particle) 84%, transparent),
     radial-gradient(circle 1.4px at 60% 41%, var(--sky-particle) 84%, transparent),
     radial-gradient(circle var(--flake) at 75% 82%, var(--sky-particle) 84%, transparent);
+  inset: calc(-1 * var(--tile));
   background-size: var(--tile) var(--tile);
-  animation: sky-particles-fall var(--fall-duration) linear infinite;
+  animation: sky-snow-fall var(--fall-duration) linear infinite;
 }
 
 /* Show a small lightning shape near the horizon without flashing the page. */
@@ -284,9 +286,15 @@ body:has(.weather-scene.is-night:not([hidden])) .header p {
   to { translate: 12px 0; }
 }
 
-/* Scroll the decorative particle pattern by an exact tile height. */
-@keyframes sky-particles-fall {
-  to { background-position: 0 var(--tile); }
+/* Move the rain along its existing slant instead of repainting its pattern. */
+@keyframes sky-rain-fall {
+  from { transform: skewX(-9deg) translateY(0); }
+  to { transform: skewX(-9deg) translateY(var(--tile)); }
+}
+
+/* Move the snow layer one tile to keep the snowfall loop continuous. */
+@keyframes sky-snow-fall {
+  to { transform: translateY(var(--tile)); }
 }
 
 /* Main page container */
