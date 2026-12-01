@@ -532,7 +532,7 @@ function isCacheValid(entry) {
 // Cache status element.
 const cacheStatus = document.getElementById("cache-status");
 
-// Display fresh, cached, or stale weather data status.
+// Display the weather source when it is cached, stale, or simulated.
 function renderCacheStatus(result) {
   if (result.source === "cache") {
     const age = getCacheAge(result.timestamp);
@@ -542,6 +542,8 @@ function renderCacheStatus(result) {
     const age = getCacheAge(result.timestamp);
 
     cacheStatus.textContent = `⚠️ داده قدیمی، دریافت‌شده ${age} دقیقه پیش؛ سرویس هواشناسی در دسترس نیست.`;
+  } else if (result.source === "mock") {
+    cacheStatus.textContent = "دادهٔ آزمایشی";
   } else {
     cacheStatus.textContent = "";
   }
