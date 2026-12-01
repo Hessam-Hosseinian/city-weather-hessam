@@ -226,3 +226,10 @@ button:focus-visible {
   background: #172338;
   color: #ffffff;
 }
+
+/* Smooth day and night theme transitions */
+.weather-card {
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
