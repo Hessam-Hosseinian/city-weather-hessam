@@ -24,3 +24,8 @@ function showMessage(text, isError = false) {
   message.textContent = text;
   message.classList.toggle("error", isError);
 }
+
+// Clear the current application message.
+function clearMessage() {
+  showMessage("");
+}
