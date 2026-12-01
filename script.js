@@ -30,13 +30,6 @@ function clearMessage() {
   showMessage("");
 }
 
-// Update the search button during API requests.
-function setSearchLoading(isLoading) {
-  searchButton.disabled = isLoading;
-
-  searchButton.textContent = isLoading ? "در حال جستجو..." : "جستجو";
-}
-
 // Fetch JSON data and handle unsuccessful HTTP responses.
 async function fetchJSON(url) {
   const response = await fetch(url);
@@ -66,24 +59,6 @@ async function searchCities(city) {
   const data = await fetchJSON(url);
 
   return data.results ?? [];
-}
-
-// Handle search form submission and validate the input.
-async function handleSearchSubmit(event) {
-  event.preventDefault();
-
-  if (searchButton.disabled) {
-    return;
-  }
-
-  clearMessage();
-
-  const city = cityInput.value.trim();
-
-  if (!city) {
-    showMessage("لطفاً نام شهر را وارد کنید.", true);
-    return;
-  }
 }
 
 searchForm.addEventListener("submit", handleSearchSubmit);
@@ -285,11 +260,6 @@ function getWeatherCondition(code) {
       icon: "❔",
     }
   );
-}
-
-// Format a temperature value in Celsius.
-function formatTemperature(value) {
-  return `${value.toFixed(1)}°C`;
 }
 
 // Render current weather information for the selected city.
