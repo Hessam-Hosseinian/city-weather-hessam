@@ -98,6 +98,7 @@ async function selectCity(city) {
   searchResults.hidden = true;
   cityList.replaceChildren();
   weatherCard.hidden = true;
+  forecastSection.hidden = true;
 
   clearMessage();
   setSearchLoading(true);
@@ -108,6 +109,7 @@ async function selectCity(city) {
     const data = await fetchWeather(city);
 
     renderCurrentWeather(city, data);
+    renderForecast(data);
 
     clearMessage();
   } catch (error) {
@@ -380,18 +382,17 @@ function createForecastCard(day, index) {
   return card;
 }
 
-
 // Render all seven daily forecast cards.
 function renderForecast(data) {
-    const days = parseDailyForecast(data.daily);
+  const days = parseDailyForecast(data.daily);
 
-    forecastList.replaceChildren();
+  forecastList.replaceChildren();
 
-    days.forEach((day, index) => {
-        const card = createForecastCard(day, index);
+  days.forEach((day, index) => {
+    const card = createForecastCard(day, index);
 
-        forecastList.appendChild(card);
-    });
+    forecastList.appendChild(card);
+  });
 
-    forecastSection.hidden = false;
+  forecastSection.hidden = false;
 }
