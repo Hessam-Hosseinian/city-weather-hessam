@@ -615,3 +615,10 @@ function toggleTemperatureUnit() {
 
 // Handle temperature unit toggle clicks.
 unitToggle.addEventListener("click", toggleTemperatureUnit);
+
+// Recent cities history configuration.
+const RECENT_CITIES_KEY = USE_MOCK_DATA
+  ? "recent-cities-mock"
+  : "recent-cities";
+
+const MAX_RECENT_CITIES = 5;
