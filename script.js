@@ -456,3 +456,19 @@ function getWeatherCache(city) {
     return null;
   }
 }
+
+// Calculate the age of a cache entry in minutes.
+function getCacheAge(timestamp) {
+  return Math.max(0, Math.floor((Date.now() - timestamp) / 60000));
+}
+
+// Check whether a cache entry is still valid.
+function isCacheValid(entry) {
+  if (!entry) {
+    return false;
+  }
+
+  const age = Date.now() - entry.timestamp;
+
+  return age >= 0 && age < CACHE_DURATION;
+}
