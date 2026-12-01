@@ -126,3 +126,23 @@ button:focus-visible {
 #search-button {
   transition: background-color 0.2s;
 }
+/* Page footer */
+.footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* GitHub profile link */
+.footer a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* Footer link hover state */
+.footer a:hover {
+  text-decoration: underline;
+}
