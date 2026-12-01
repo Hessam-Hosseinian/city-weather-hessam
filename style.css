@@ -253,3 +253,23 @@ button:focus-visible {
   font-size: 64px;
   line-height: 1.2;
 }
+
+/* Main temperature section */
+.temperature {
+  margin: 20px 0 28px;
+}
+
+/* Current temperature value */
+#current-temperature {
+  display: inline-block;
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1.4;
+  direction: ltr;
+}
+
+/* Weather condition description */
+#weather-description {
+  font-size: 18px;
+  font-weight: 500;
+}
