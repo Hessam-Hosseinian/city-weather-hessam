@@ -82,3 +82,18 @@ input {
   background: var(--surface);
   color: var(--text);
 }
+/* Search button */
+#search-button {
+  padding: 12px 28px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Search button hover state */
+#search-button:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
