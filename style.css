@@ -3,14 +3,29 @@
 
 /* Global design variables */
 :root {
-  --background: #f4f6f9;
+  --background: #f5f7fa;
   --surface: #ffffff;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --text: #172338;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --radius: 16px;
+  --primary: #275e91;
+  --primary-hover: #1d4b77;
+  --text: #172b40;
+  --muted: #4e6278;
+  --border: #dce5ed;
+  --surface-tint: #eef4fa;
+  --control-border: #8a9eb2;
+  --day-surface: #eaf3fa;
+  --day-text: #173c60;
+  --night-surface: #192e45;
+  --night-text: #f5f8fc;
+  --radius-small: 8px;
+  --radius: 12px;
+  --radius-large: 18px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
 }
 
 /* Reset default browser styles */
@@ -214,17 +229,17 @@ button:focus-visible {
 
 /* Current weather card */
 .weather-card {
-  background: #eaf3fa;
-  color: #173c60;
-  padding: 32px;
-  border-radius: 24px;
-  margin-bottom: 32px;
+  background: var(--day-surface);
+  color: var(--day-text);
+  padding: var(--space-6);
+  border-radius: var(--radius-large);
+  margin-bottom: var(--space-6);
 }
 
 /* Nighttime weather card appearance */
 .weather-card.night {
-  background: #172338;
-  color: #ffffff;
+  background: var(--night-surface);
+  color: var(--night-text);
 }
 
 /* Smooth day and night theme transitions */
