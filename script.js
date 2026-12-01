@@ -221,3 +221,12 @@ function buildForecastURL(latitude, longitude) {
 
   return `${FORECAST_API}?${params.toString()}`;
 }
+
+// Fetch weather data from the mock file or the real API.
+async function fetchWeather(city) {
+  const url = USE_MOCK_DATA
+    ? MOCK_FORECAST_URL
+    : buildForecastURL(city.latitude, city.longitude);
+
+  return await fetchJSON(url);
+}
