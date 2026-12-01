@@ -318,3 +318,15 @@ button:focus-visible {
   cursor: pointer;
   direction: ltr;
 }
+
+/* Cached weather data status */
+#cache-status {
+  font-size: 12px;
+  margin-top: 12px;
+  opacity: 0.8;
+}
+
+/* Hide cache status when no message exists */
+#cache-status:empty {
+  display: none;
+}
