@@ -37,6 +37,7 @@
 
 /* Global page styles */
 body {
+  isolation: isolate;
   font-family: "Vazirmatn", Tahoma, sans-serif;
   background: var(--background);
   color: var(--text);
@@ -56,6 +57,241 @@ input {
 /* Keep hidden sections invisible */
 [hidden] {
   display: none !important;
+}
+
+/* Paint the sky behind the page without adding to its scrollable size. */
+.weather-scene {
+  --sky-top: #dce8f1;
+  --sky-bottom: #f5f7fa;
+  --night-top: #172e47;
+  --night-bottom: #28415c;
+  --sky-cloud: rgb(255 255 255 / 62%);
+  --sky-particle: rgb(45 98 144 / 33%);
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(165deg, var(--sky-top), var(--sky-bottom) 82%);
+}
+
+/* Use a darker sky and brighter silhouettes after sunset. */
+.weather-scene.is-night {
+  --sky-cloud: rgb(158 183 206 / 20%);
+  --sky-particle: rgb(174 210 241 / 36%);
+  background: linear-gradient(165deg, var(--night-top), var(--night-bottom) 82%);
+}
+
+/* Keep text above a night scene legible while preserving light forecast cards. */
+body:has(.weather-scene.is-night:not([hidden])) {
+  color: #eef5fc;
+}
+
+/* Match secondary text to the dark sky. */
+body:has(.weather-scene.is-night:not([hidden])) :is(.header p, .weather-attribution) {
+  color: #d0e1f1;
+}
+
+/* Keep attribution links readable independently of the card palette. */
+body:has(.weather-scene.is-night:not([hidden])) .weather-attribution a {
+  color: #c3e3ff;
+}
+
+/* Set a clear blue sky with a warm daylight horizon. */
+.weather-scene--clear {
+  --sky-top: #b7dcf3;
+  --sky-bottom: #f7f3e8;
+  --night-top: #101f3b;
+  --night-bottom: #263f61;
+}
+
+/* Let scattered clouds soften the blue sky. */
+.weather-scene--partly-cloudy {
+  --sky-top: #bdd9ee;
+  --sky-bottom: #f2f6f9;
+}
+
+/* Use a softer gray-blue under an overcast sky. */
+.weather-scene--cloudy {
+  --sky-top: #c2d0dd;
+  --sky-bottom: #e7edf3;
+  --sky-cloud: rgb(216 228 238 / 92%);
+}
+
+/* Keep fog pale, even, and cool. */
+.weather-scene--fog {
+  --sky-top: #cbd9dc;
+  --sky-bottom: #edf2ef;
+  --night-top: #233845;
+  --night-bottom: #3c5159;
+}
+
+/* Keep drizzle lighter than rain and showers. */
+.weather-scene--drizzle {
+  --sky-top: #bccfda;
+  --sky-bottom: #e5eef1;
+  --tile: 76px;
+  --drop: 5px;
+  --fall-duration: 950ms;
+}
+
+/* Use longer drops under a slate-blue rain sky. */
+.weather-scene--rain {
+  --sky-top: #a7bfd4;
+  --sky-bottom: #dde8f0;
+  --tile: 54px;
+  --drop: 10px;
+  --fall-duration: 760ms;
+}
+
+/* Make rain showers faster and denser than steady rain. */
+.weather-scene--showers {
+  --sky-top: #98b3ca;
+  --sky-bottom: #d6e5f1;
+  --tile: 39px;
+  --drop: 13px;
+  --fall-duration: 580ms;
+}
+
+/* Set a cool, bright field for slowly falling snow. */
+.weather-scene--snow {
+  --sky-top: #b9d1e6;
+  --sky-bottom: #f2f7fc;
+  --tile: 75px;
+  --flake: 2px;
+  --fall-duration: 1850ms;
+}
+
+/* Use larger flakes in a denser, quicker snow shower. */
+.weather-scene--snow-showers {
+  --sky-top: #abbfd6;
+  --sky-bottom: #e8f1fa;
+  --tile: 48px;
+  --flake: 2.8px;
+  --fall-duration: 1550ms;
+}
+
+/* Tint a thunderstorm toward indigo and use heavy rain. */
+.weather-scene--thunder {
+  --sky-top: #939db9;
+  --sky-bottom: #dce1ec;
+  --night-top: #181f3b;
+  --night-bottom: #373f60;
+  --tile: 42px;
+  --drop: 13px;
+  --fall-duration: 650ms;
+}
+
+/* Position the decorative sun or moon near the top of the sky. */
+.weather-scene__orb {
+  display: none;
+  position: absolute;
+  inset-block-start: clamp(36px, 8vh, 110px);
+  inset-inline-end: clamp(22px, 14vw, 260px);
+  inline-size: clamp(54px, 9vw, 138px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(158 107 34 / 30%);
+  border-radius: 50%;
+  background: #f5cb78;
+  box-shadow: 0 0 0 10px rgb(252 220 145 / 32%), 0 0 0 24px rgb(252 225 160 / 17%);
+}
+
+/* Keep the orb visible only when the sky is clear enough. */
+:is(.weather-scene--clear, .weather-scene--partly-cloudy) .weather-scene__orb {
+  display: block;
+  animation: sky-orb-rise 720ms ease-out both;
+}
+
+/* Shape a crescent moon with a pair of overlapping disks. */
+.weather-scene.is-night .weather-scene__orb {
+  border: 0;
+  background: transparent;
+  box-shadow: inset 17px -10px 0 #e7effe;
+  rotate: -22deg;
+}
+
+/* Draw a pair of broad cloud banks with soft silhouettes. */
+.weather-scene__clouds {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 18%, var(--sky-cloud) 0 12%, transparent 13%),
+    radial-gradient(ellipse at 8% 23%, var(--sky-cloud) 0 12%, transparent 13%),
+    radial-gradient(ellipse at 69% 13%, var(--sky-cloud) 0 14%, transparent 15%),
+    radial-gradient(ellipse at 85% 20%, var(--sky-cloud) 0 14%, transparent 15%);
+}
+
+/* Let two cloud banks drift once across an overcast or partly cloudy sky. */
+:is(.weather-scene--partly-cloudy, .weather-scene--cloudy) .weather-scene__clouds {
+  display: block;
+  animation: sky-cloud-drift 3.8s ease-out both;
+}
+
+/* Put the fog, rain, or snow on its own layer. */
+.weather-scene__effect {
+  position: absolute;
+  inset: -36px;
+}
+
+/* Move a few translucent fog ribbons past the horizon. */
+.weather-scene--fog .weather-scene__effect {
+  background:
+    radial-gradient(ellipse at 22% 30%, var(--sky-cloud), transparent 49%),
+    radial-gradient(ellipse at 79% 60%, var(--sky-cloud), transparent 52%),
+    radial-gradient(ellipse at 25% 91%, var(--sky-cloud), transparent 47%);
+  animation: sky-cloud-drift 4.2s ease-out both;
+}
+
+/* Repeat offset streaks for drizzle, rain, and thunderstorms. */
+:is(.weather-scene--drizzle, .weather-scene--rain, .weather-scene--showers, .weather-scene--thunder) .weather-scene__effect {
+  background-image:
+    radial-gradient(ellipse 1px var(--drop) at 20% 18%, var(--sky-particle) 88%, transparent),
+    radial-gradient(ellipse 1px var(--drop) at 67% 71%, var(--sky-particle) 88%, transparent);
+  background-size: var(--tile) var(--tile);
+  transform: skewX(-11deg);
+  animation: sky-particles-fall var(--fall-duration) linear 4;
+}
+
+/* Drift layered snowflakes at a slower pace than the rain. */
+:is(.weather-scene--snow, .weather-scene--snow-showers) .weather-scene__effect {
+  --sky-particle: rgb(255 255 255 / 85%);
+  background-image:
+    radial-gradient(circle var(--flake) at 14% 20%, var(--sky-particle) 84%, transparent),
+    radial-gradient(circle 1.4px at 60% 41%, var(--sky-particle) 84%, transparent),
+    radial-gradient(circle var(--flake) at 75% 82%, var(--sky-particle) 84%, transparent);
+  background-size: var(--tile) var(--tile);
+  animation: sky-particles-fall var(--fall-duration) linear 2;
+}
+
+/* Show a small lightning shape near the horizon without flashing the page. */
+.weather-scene--thunder::after {
+  position: absolute;
+  inset-block-start: 10%;
+  inset-inline-end: 15%;
+  inline-size: clamp(20px, 4vw, 42px);
+  block-size: clamp(46px, 9vw, 88px);
+  background: #f2e6bd;
+  opacity: 0.65;
+  clip-path: polygon(60% 0, 100% 0, 58% 40%, 90% 40%, 8% 100%, 36% 54%, 0 54%);
+  content: "";
+}
+
+/* Ease the sun or moon into position. */
+@keyframes sky-orb-rise {
+  from { translate: 0 12px; opacity: 0.65; }
+  to { translate: 0 0; opacity: 1; }
+}
+
+/* Move wide cloud and fog layers without affecting the page layout. */
+@keyframes sky-cloud-drift {
+  from { translate: -12px 0; }
+  to { translate: 12px 0; }
+}
+
+/* Scroll the decorative particle pattern by an exact tile height. */
+@keyframes sky-particles-fall {
+  to { background-position: 0 var(--tile); }
 }
 
 /* Main page container */
@@ -820,6 +1056,7 @@ a:focus-visible {
   min-inline-size: 0;
   padding: var(--space-4) var(--space-2);
   text-align: center;
+  color: var(--text);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -1083,7 +1320,10 @@ a:focus-visible {
   .weather-card:not([hidden]),
   .weather-card:not([hidden]) #weather-icon,
   .welcome-cloud,
-  .welcome-wind {
+  .welcome-wind,
+  .weather-scene .weather-scene__orb,
+  .weather-scene .weather-scene__clouds,
+  .weather-scene .weather-scene__effect {
     animation: none;
   }
 

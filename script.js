@@ -98,6 +98,7 @@ function clearDisplayedWeather() {
   currentWeatherData = null;
   weatherCard.hidden = true;
   forecastSection.hidden = true;
+  weatherScene.hidden = true;
   cacheStatus.textContent = "";
   cacheStatus.classList.remove("stale");
 }
@@ -242,6 +243,7 @@ const weatherDescription = document.getElementById("weather-description");
 const feelsLike = document.getElementById("feels-like");
 const humidity = document.getElementById("humidity");
 const windSpeed = document.getElementById("wind-speed");
+const weatherScene = document.getElementById("weather-scene");
 
 // Number of days requested and required in a forecast.
 const FORECAST_DAYS = 7;
@@ -283,24 +285,25 @@ async function fetchWeather(city) {
 
 // WMO weather condition groups.
 const WEATHER_CODES = [
-  { codes: [0], description: "صاف", icon: "☀️" },
-  { codes: [1, 2], description: "کمی ابری", icon: "⛅" },
-  { codes: [3], description: "ابری", icon: "☁️" },
-  { codes: [45, 48], description: "مه", icon: "🌫️" },
-  { codes: [51, 53, 55, 56, 57], description: "نم‌نم باران", icon: "🌦️" },
-  { codes: [61, 63, 65, 66, 67], description: "باران", icon: "🌧️" },
-  { codes: [71, 73, 75, 77], description: "برف", icon: "❄️" },
-  { codes: [80, 81, 82], description: "رگبار باران", icon: "🌧️" },
-  { codes: [85, 86], description: "رگبار برف", icon: "🌨️" },
-  { codes: [95, 96, 99], description: "رعد و برق", icon: "⛈️" },
+  { codes: [0], description: "صاف", icon: "☀️", scene: "clear" },
+  { codes: [1, 2], description: "کمی ابری", icon: "⛅", scene: "partly-cloudy" },
+  { codes: [3], description: "ابری", icon: "☁️", scene: "cloudy" },
+  { codes: [45, 48], description: "مه", icon: "🌫️", scene: "fog" },
+  { codes: [51, 53, 55, 56, 57], description: "نم‌نم باران", icon: "🌦️", scene: "drizzle" },
+  { codes: [61, 63, 65, 66, 67], description: "باران", icon: "🌧️", scene: "rain" },
+  { codes: [71, 73, 75, 77], description: "برف", icon: "❄️", scene: "snow" },
+  { codes: [80, 81, 82], description: "رگبار باران", icon: "🌧️", scene: "showers" },
+  { codes: [85, 86], description: "رگبار برف", icon: "🌨️", scene: "snow-showers" },
+  { codes: [95, 96, 99], description: "رعد و برق", icon: "⛈️", scene: "thunder" },
 ];
 
-// Find the description and icon for a WMO weather code.
+// Find the description, icon, and scene for a WMO weather code.
 function getWeatherCondition(code) {
   return (
     WEATHER_CODES.find((condition) => condition.codes.includes(code)) ?? {
       description: "نامشخص",
       icon: "❔",
+      scene: "neutral",
     }
   );
 }
@@ -321,14 +324,23 @@ function renderCurrentWeather(city, data) {
   windSpeed.textContent = formatMeasurement(current.wind_speed_10m, " km/h");
 
   weatherDescription.textContent = condition.description;
-  weatherIcon.textContent = condition.icon;
-  applyWeatherTheme(current.is_day);
+  weatherIcon.textContent = condition.scene === "clear" && current.is_day === 0 ? "🌙" : condition.icon;
+  applyWeatherTheme(current.is_day, condition.scene);
   weatherCard.hidden = false;
 }
 
-// Apply the appropriate day or night weather card theme.
-function applyWeatherTheme(isDay) {
-  weatherCard.classList.toggle("night", isDay === 0);
+// Select the card and background themes through CSS classes.
+function applyWeatherTheme(isDay, scene) {
+  const isNight = isDay === 0;
+  weatherCard.classList.toggle("night", isNight);
+
+  const sceneClasses = `weather-scene weather-scene--${scene}${isNight ? " is-night" : ""}`;
+
+  if (weatherScene.className !== sceneClasses) {
+    weatherScene.className = sceneClasses;
+  }
+
+  weatherScene.hidden = false;
 }
 
 // Seven-day forecast elements.
