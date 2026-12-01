@@ -625,3 +625,36 @@ const MAX_RECENT_CITIES = 5;
 
 // Recent cities container.
 const recentCitiesContainer = document.getElementById("recent-cities");
+
+// Restore recently viewed cities from localStorage.
+function loadRecentCities() {
+  try {
+    const stored = localStorage.getItem(RECENT_CITIES_KEY);
+
+    if (!stored) {
+      return [];
+    }
+
+    const cities = JSON.parse(stored);
+
+    if (!Array.isArray(cities)) {
+      return [];
+    }
+
+    return cities
+      .filter(
+        (city) =>
+          city &&
+          typeof city.name === "string" &&
+          Number.isFinite(city.latitude) &&
+          Number.isFinite(city.longitude),
+      )
+      .slice(0, MAX_RECENT_CITIES);
+  } catch (error) {
+    console.warn("Unable to load recent cities.", error);
+    return [];
+  }
+}
+
+// Recently viewed cities.
+let recentCities = loadRecentCities();
