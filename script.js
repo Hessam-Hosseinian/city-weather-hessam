@@ -36,3 +36,14 @@ function setSearchLoading(isLoading) {
 
   searchButton.textContent = isLoading ? "در حال جستجو..." : "جستجو";
 }
+
+// Fetch JSON data and handle unsuccessful HTTP responses.
+async function fetchJSON(url) {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`HTTP error: ${response.status}`);
+  }
+
+  return await response.json();
+}
