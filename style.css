@@ -71,3 +71,14 @@ input {
   display: flex;
   gap: 12px;
 }
+/* City search input */
+#city-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
