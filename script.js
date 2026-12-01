@@ -300,3 +300,7 @@ function renderCurrentWeather(city, data) {
 function applyWeatherTheme(isDay) {
   weatherCard.classList.toggle("night", isDay === 0);
 }
+
+// Seven-day forecast elements.
+const forecastSection = document.getElementById("forecast-section");
+const forecastList = document.getElementById("forecast-list");
