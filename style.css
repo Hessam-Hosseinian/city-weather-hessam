@@ -1,2 +1,14 @@
 /* Import Persian font */
 @import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap");
+
+/* Global design variables */
+:root {
+  --background: #f4f6f9;
+  --surface: #ffffff;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --text: #172338;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --radius: 16px;
+}
