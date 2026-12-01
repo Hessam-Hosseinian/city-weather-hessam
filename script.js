@@ -296,8 +296,9 @@ function renderCurrentWeather(city, data) {
 
   feelsLike.textContent = formatTemperature(current.apparent_temperature);
 
-  humidity.textContent = `${current.relative_humidity_2m}%`;
-  windSpeed.textContent = `${current.wind_speed_10m} km/h`;
+  humidity.textContent = formatMeasurement(current.relative_humidity_2m, "%");
+
+  windSpeed.textContent = formatMeasurement(current.wind_speed_10m, " km/h");
 
   weatherDescription.textContent = condition.description;
   weatherIcon.textContent = condition.icon;
@@ -381,7 +382,7 @@ function createForecastCard(day, index) {
   const rain = createElement(
     "span",
     "forecast-rain",
-    `بارش: ${day.precipitation}٪`,
+    `بارش: ${formatMeasurement(day.precipitation, "٪")}`,
   );
 
   card.append(dayName, icon, maxTemperature, minTemperature, rain);
@@ -732,3 +733,8 @@ function setSearchLoading(isLoading) {
 
 // Display saved recent cities on page initialization.
 renderRecentCities();
+
+// Format a weather measurement or display a placeholder.
+function formatMeasurement(value, unit) {
+  return Number.isFinite(value) ? `${value}${unit}` : "—";
+}
