@@ -233,3 +233,23 @@ button:focus-visible {
     background-color 0.3s,
     color 0.3s;
 }
+
+/* Weather card header layout */
+.weather-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Selected city name */
+#city-name {
+  font-size: 24px;
+  overflow-wrap: anywhere;
+}
+
+/* Current weather condition icon */
+#weather-icon {
+  font-size: 64px;
+  line-height: 1.2;
+}
