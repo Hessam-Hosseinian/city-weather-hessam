@@ -180,3 +180,34 @@ button:focus-visible {
   flex-direction: column;
   gap: 8px;
 }
+
+/* Selectable city result */
+.city-item {
+  display: block;
+  width: 100%;
+  text-align: right;
+  padding: 14px 18px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+/* City result hover state */
+.city-item:hover {
+  border-color: var(--primary);
+  background: #eff6ff;
+}
+
+/* City name */
+.city-item strong {
+  display: block;
+}
+
+/* City province and country */
+.city-item span {
+  font-size: 13px;
+  color: var(--muted);
+}
