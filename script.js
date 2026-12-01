@@ -91,16 +91,32 @@ searchForm.addEventListener("submit", handleSearchSubmit);
 // Currently selected city.
 let selectedCity = null;
 
-// Store the selected city and hide search results.
-function selectCity(city) {
+// Fetch and display weather information for the selected city.
+async function selectCity(city) {
   selectedCity = city;
 
   searchResults.hidden = true;
   cityList.replaceChildren();
+  weatherCard.hidden = true;
 
   clearMessage();
+  setSearchLoading(true);
 
-  showMessage(`${city.name} انتخاب شد.`);
+  showMessage("در حال دریافت اطلاعات هواشناسی...");
+
+  try {
+    const data = await fetchWeather(city);
+
+    renderCurrentWeather(city, data);
+
+    clearMessage();
+  } catch (error) {
+    showMessage("خطا در دریافت اطلاعات هواشناسی.", true);
+
+    console.error(error);
+  } finally {
+    setSearchLoading(false);
+  }
 }
 
 // Create a selectable city result element.
