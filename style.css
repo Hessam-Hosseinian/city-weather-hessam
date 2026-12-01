@@ -339,6 +339,19 @@ button:focus-visible {
   margin-bottom: 16px;
 }
 
+/* Credit the forecast data and describe the unit conversion. */
+.weather-attribution {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Make attribution links identifiable without relying on color. */
+.weather-attribution a {
+  color: var(--primary);
+  text-underline-offset: 0.18em;
+}
+
 /* Seven equal-width forecast columns */
 .forecast-grid {
   display: grid;
