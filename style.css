@@ -325,23 +325,24 @@ button:focus-visible {
 .weather-details {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 }
 
-/* Individual weather metric card */
+/* Pair each weather metric with a clearly separated value. */
 .detail {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 16px;
-  background: rgba(255, 255, 255, 0.4);
-  border-radius: 12px;
+  min-inline-size: 0;
+  gap: var(--space-1);
+  padding: var(--space-2) 0;
 }
 
 /* Weather metric label */
 .detail span {
   font-size: 13px;
-  opacity: 0.8;
+  font-weight: 500;
 }
 
 /* Keep metric numbers and units left-to-right while aligning with their labels. */
@@ -349,11 +350,8 @@ button:focus-visible {
   font-size: 20px;
   direction: ltr;
   text-align: end;
-}
-
-/* Weather metric appearance at night */
-.night .detail {
-  background: rgba(255, 255, 255, 0.08);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
 /* Celsius and Fahrenheit toggle button */
