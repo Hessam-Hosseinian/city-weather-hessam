@@ -38,3 +38,10 @@ input {
 [hidden] {
   display: none !important;
 }
+
+/* Main page container */
+.container {
+  width: min(1120px, 100% - 32px);
+  margin: 0 auto;
+  padding: 48px 0;
+}
