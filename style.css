@@ -61,6 +61,220 @@ input {
   margin: 0 auto;
   padding-block: clamp(var(--space-5), 4vw, var(--space-7)) var(--space-6);
 }
+
+/* Keep the footer at the bottom while the opening view has little content. */
+body:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100svh;
+}
+
+/* Let the main region fill the space above the footer in the opening view. */
+.container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) {
+  flex: 1;
+}
+
+/* Group the title and search in one panel until the app shows results. */
+.container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) .welcome {
+  display: grid;
+  align-items: center;
+  padding: clamp(20px, 5vw, 64px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  background: var(--day-surface);
+  box-shadow: 0 12px 30px rgb(23 60 96 / 5%);
+  animation: welcome-enter 420ms ease-out both;
+}
+
+/* Let the search controls and recent cities wrap in the opening panel. */
+.welcome-content {
+  min-inline-size: 0;
+}
+
+/* Give the project title more emphasis on the opening screen. */
+.container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) .welcome h1 {
+  font-size: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+/* Use the panel spacing in place of the search section's outside margin. */
+.container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) .welcome .search-section {
+  margin-block-end: 0;
+}
+
+/* Separate opening view messages from the edge of the panel. */
+.container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) #message:not(:empty) {
+  margin-block-start: var(--space-4);
+}
+
+/* Keep narrow layouts and the results views focused on search. */
+.welcome-art {
+  display: none;
+}
+
+/* Place the decorative weather motif beside the form on wide screens. */
+@media (width >= 850px) {
+  /* Reserve the larger column for the heading and form. */
+  .container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) .welcome {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: clamp(var(--space-5), 5vw, 72px);
+    min-block-size: 305px;
+  }
+
+  /* Keep the illustration small enough to leave air around the controls. */
+  .container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) .welcome-art {
+    display: block;
+    position: relative;
+    isolation: isolate;
+    justify-self: center;
+    inline-size: min(100%, 19rem);
+    aspect-ratio: 1.55;
+    pointer-events: none;
+  }
+}
+
+/* Draw a warm sun and a thin halo behind the clouds. */
+.welcome-sun {
+  position: absolute;
+  inset: 9% auto auto 24%;
+  inline-size: 36%;
+  aspect-ratio: 1;
+  border: 1px solid #d5a656;
+  border-radius: 50%;
+  outline: 1px solid #deb971;
+  outline-offset: 7px;
+  background: #f2c877;
+  transition: translate 420ms ease-out;
+}
+
+/* Draw the main cloud and let it drift briefly as the page opens. */
+.welcome-cloud {
+  position: absolute;
+  inset: auto auto 17% 13%;
+  z-index: 1;
+  inline-size: 73%;
+  block-size: 23%;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 5px 0 rgb(96 132 161 / 10%);
+  animation: welcome-drift 1500ms 180ms ease-out both;
+  transition: translate 500ms ease-out;
+}
+
+/* Round the top of each cloud with two overlapping lobes. */
+.welcome-cloud::before,
+.welcome-cloud::after {
+  position: absolute;
+  bottom: 20%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: inherit;
+  content: "";
+}
+
+/* Use a slightly taller lobe above the cloud's leading edge. */
+.welcome-cloud::before {
+  left: 18%;
+  inline-size: 39%;
+}
+
+/* Join the taller lobe to the rounded end of the cloud. */
+.welcome-cloud::after {
+  left: 47%;
+  inline-size: 29%;
+}
+
+/* Set a smaller muted cloud behind the foreground shape. */
+.welcome-cloud--distant {
+  inset: auto 0 33% auto;
+  z-index: 0;
+  inline-size: 44%;
+  block-size: 14%;
+  background: #d3e4f0;
+  box-shadow: none;
+  animation-duration: 1800ms;
+}
+
+/* Move the layers at different speeds when the search panel receives focus. */
+.welcome:focus-within .welcome-sun {
+  translate: 0 -7px;
+}
+
+/* Let the main cloud pass in front of the sun as the user begins searching. */
+.welcome:focus-within .welcome-cloud:not(.welcome-cloud--distant) {
+  translate: -9px 0;
+}
+
+/* Reveal a short wind trail across the lower part of the scene. */
+.welcome-wind {
+  position: absolute;
+  inset: auto auto 5% 29%;
+  inline-size: 41%;
+  block-size: 4%;
+  color: #7699b4;
+  animation: welcome-wind-in 900ms 420ms ease-out both;
+  transition: translate 500ms ease-out;
+}
+
+/* Draw the wind trail as two fine strokes of different lengths. */
+.welcome-wind::before,
+.welcome-wind::after {
+  position: absolute;
+  inset-block-start: 0;
+  block-size: 1px;
+  border-radius: 999px;
+  background: currentColor;
+  content: "";
+}
+
+/* Start the leading stroke along the left edge of the trail. */
+.welcome-wind::before {
+  inset-inline-start: 0;
+  inline-size: 55%;
+}
+
+/* Offset the second stroke so the path reads as a breeze. */
+.welcome-wind::after {
+  inset: auto 13% 0 auto;
+  inline-size: 29%;
+}
+
+/* Shift the wind trail with the clouds while the form has focus. */
+.welcome:focus-within .welcome-wind {
+  translate: 10px 0;
+}
+
+/* Ease the panel into place without changing the layout. */
+@keyframes welcome-enter {
+  from {
+    opacity: 0.7;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Give the clouds a short horizontal movement before they settle. */
+@keyframes welcome-drift {
+  from {
+    transform: translateX(14px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Uncover the wind strokes in the direction of their motion. */
+@keyframes welcome-wind-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
 /* Page header */
 .header {
   margin-block-end: clamp(var(--space-4), 3vw, var(--space-6));
@@ -90,9 +304,60 @@ input {
   max-inline-size: 42rem;
   gap: var(--space-2);
 }
+
+/* Keep the input flexible and provide an anchor for its decorative icon. */
+.search-field {
+  position: relative;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* Reserve space for the magnifier only in the opening view. */
+.container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) #city-input {
+  padding-inline-start: 2.5rem;
+}
+
+/* Leave the established search layout in place when results are visible. */
+.search-glyph {
+  display: none;
+}
+
+/* Draw a magnifier inside the opening search field. */
+.container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) .search-glyph {
+  display: block;
+  position: absolute;
+  inset-inline-start: 16px;
+  inset-block-start: calc(50% - 8px);
+  inline-size: 12px;
+  block-size: 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  color: var(--muted);
+  pointer-events: none;
+  transition: color 200ms ease, transform 200ms ease;
+}
+
+/* Add the handle to the circular search glyph. */
+.search-glyph::after {
+  position: absolute;
+  right: -4px;
+  bottom: -3px;
+  inline-size: 6px;
+  block-size: 1.5px;
+  border-radius: 999px;
+  background: currentColor;
+  transform: rotate(45deg);
+  content: "";
+}
+
+/* Give the search glyph a small response to input focus. */
+.search-field:focus-within .search-glyph {
+  color: var(--primary);
+  transform: scale(1.13);
+}
+
 /* City search input */
 #city-input {
-  flex: 1;
   min-width: 0;
   width: 100%;
   min-block-size: 48px;
@@ -128,6 +393,27 @@ input {
 #search-button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* Add a small weather dial beside the loading text in the opening view. */
+.container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) #search-button:disabled::after {
+  display: inline-block;
+  inline-size: 0.75em;
+  block-size: 0.75em;
+  margin-inline-start: var(--space-2);
+  border: 1.5px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  vertical-align: middle;
+  content: "";
+  animation: welcome-dial-turn 700ms linear 4;
+}
+
+/* Turn the dial while the first search is in progress. */
+@keyframes welcome-dial-turn {
+  to {
+    transform: rotate(1turn);
+  }
 }
 
 /* Highlight focused search input */
@@ -662,9 +948,29 @@ a:focus-visible {
   /* Remove decorative transitions without hiding state changes. */
   #city-input,
   #search-button,
-  /* Reduce the card inset on narrow screens. */
+  .search-glyph,
   .weather-card {
     transition: none;
+  }
+
+  /* Show the opening panel and illustration without movement. */
+  .container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) .welcome,
+  .container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) #search-button:disabled::after,
+  .welcome-cloud,
+  .welcome-wind {
+    animation: none;
+  }
+
+  /* Keep focus feedback visible without moving the decoration. */
+  .welcome:focus-within .welcome-sun,
+  .welcome:focus-within .welcome-cloud:not(.welcome-cloud--distant),
+  .welcome:focus-within .welcome-wind {
+    translate: none;
+  }
+
+  /* Retain the focused glyph color without enlarging it. */
+  .search-field:focus-within .search-glyph {
+    transform: none;
   }
 }
 
