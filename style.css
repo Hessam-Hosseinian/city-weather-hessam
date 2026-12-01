@@ -199,7 +199,7 @@ body:has(.weather-scene.is-night:not([hidden])) .weather-attribution a {
 /* Keep the orb visible only when the sky is clear enough. */
 :is(.weather-scene--clear, .weather-scene--partly-cloudy) .weather-scene__orb {
   display: block;
-  animation: sky-orb-rise 720ms ease-out both;
+  animation: sky-orb-float 5s ease-in-out infinite alternate;
 }
 
 /* Shape a crescent moon with a pair of overlapping disks. */
@@ -222,10 +222,10 @@ body:has(.weather-scene.is-night:not([hidden])) .weather-attribution a {
     radial-gradient(ellipse at 85% 20%, var(--sky-cloud) 0 14%, transparent 15%);
 }
 
-/* Let two cloud banks drift once across an overcast or partly cloudy sky. */
+/* Let the cloud banks drift back and forth without a jump between cycles. */
 :is(.weather-scene--partly-cloudy, .weather-scene--cloudy) .weather-scene__clouds {
   display: block;
-  animation: sky-cloud-drift 3.8s ease-out both;
+  animation: sky-cloud-drift 8s ease-in-out infinite alternate;
 }
 
 /* Put the fog, rain, or snow on its own layer. */
@@ -240,7 +240,7 @@ body:has(.weather-scene.is-night:not([hidden])) .weather-attribution a {
     radial-gradient(ellipse at 22% 30%, var(--sky-cloud), transparent 49%),
     radial-gradient(ellipse at 79% 60%, var(--sky-cloud), transparent 52%),
     radial-gradient(ellipse at 25% 91%, var(--sky-cloud), transparent 47%);
-  animation: sky-cloud-drift 4.2s ease-out both;
+  animation: sky-cloud-drift 11s ease-in-out infinite alternate;
 }
 
 /* Repeat offset streaks for drizzle, rain, and thunderstorms. */
@@ -250,7 +250,7 @@ body:has(.weather-scene.is-night:not([hidden])) .weather-attribution a {
     radial-gradient(ellipse 1px var(--drop) at 67% 71%, var(--sky-particle) 88%, transparent);
   background-size: var(--tile) var(--tile);
   transform: skewX(-11deg);
-  animation: sky-particles-fall var(--fall-duration) linear 4;
+  animation: sky-particles-fall var(--fall-duration) linear infinite;
 }
 
 /* Drift layered snowflakes at a slower pace than the rain. */
@@ -261,7 +261,7 @@ body:has(.weather-scene.is-night:not([hidden])) .weather-attribution a {
     radial-gradient(circle 1.4px at 60% 41%, var(--sky-particle) 84%, transparent),
     radial-gradient(circle var(--flake) at 75% 82%, var(--sky-particle) 84%, transparent);
   background-size: var(--tile) var(--tile);
-  animation: sky-particles-fall var(--fall-duration) linear 2;
+  animation: sky-particles-fall var(--fall-duration) linear infinite;
 }
 
 /* Show a small lightning shape near the horizon without flashing the page. */
@@ -277,10 +277,10 @@ body:has(.weather-scene.is-night:not([hidden])) .weather-attribution a {
   content: "";
 }
 
-/* Ease the sun or moon into position. */
-@keyframes sky-orb-rise {
-  from { translate: 0 12px; opacity: 0.65; }
-  to { translate: 0 0; opacity: 1; }
+/* Give the sun or moon a slow, subtle vertical drift. */
+@keyframes sky-orb-float {
+  from { translate: 0 3px; }
+  to { translate: 0 -5px; }
 }
 
 /* Move wide cloud and fog layers without affecting the page layout. */
@@ -292,6 +292,11 @@ body:has(.weather-scene.is-night:not([hidden])) .weather-attribution a {
 /* Scroll the decorative particle pattern by an exact tile height. */
 @keyframes sky-particles-fall {
   to { background-position: 0 var(--tile); }
+}
+
+/* Freeze the sky in place instead of resetting the animation. */
+.weather-scene[data-paused] > span {
+  animation-play-state: paused;
 }
 
 /* Main page container */
@@ -665,7 +670,7 @@ a:focus-visible {
 }
 
 /* Keep the keyboard outline legible on the night card. */
-.night #unit-toggle:focus-visible {
+.night :is(#unit-toggle, #weather-motion-toggle):focus-visible {
   outline-color: currentColor;
 }
 
@@ -997,6 +1002,32 @@ a:focus-visible {
   background: color-mix(in srgb, currentColor 10%, transparent);
 }
 
+/* Let the cache badge and background control wrap on small screens. */
+.weather-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-2);
+}
+
+/* Give the background control the same surface as the cache badge. */
+#weather-motion-toggle {
+  min-block-size: 34px;
+  margin-block-start: var(--space-3);
+  padding-inline: var(--space-2);
+  border: 1px solid var(--weather-stroke);
+  border-radius: var(--radius-small);
+  background: var(--weather-detail);
+  color: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+/* Use the active sky palette for hover feedback. */
+#weather-motion-toggle:hover {
+  background: var(--weather-decor);
+}
+
 /* Cached weather data status */
 #cache-status {
   inline-size: fit-content;
@@ -1301,6 +1332,11 @@ a:focus-visible {
 
 /* Respect the operating system preference for reduced motion. */
 @media (prefers-reduced-motion: reduce) {
+  /* Do not offer a playback control when the user's preference keeps the sky still. */
+  #weather-motion-toggle {
+    display: none;
+  }
+
   /* Remove decorative transitions without hiding state changes. */
   #city-input,
   #search-button,

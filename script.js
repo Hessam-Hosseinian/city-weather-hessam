@@ -244,6 +244,7 @@ const feelsLike = document.getElementById("feels-like");
 const humidity = document.getElementById("humidity");
 const windSpeed = document.getElementById("wind-speed");
 const weatherScene = document.getElementById("weather-scene");
+const weatherMotionToggle = document.getElementById("weather-motion-toggle");
 
 // Number of days requested and required in a forecast.
 const FORECAST_DAYS = 7;
@@ -341,7 +342,19 @@ function applyWeatherTheme(isDay, scene) {
   }
 
   weatherScene.hidden = false;
+  weatherMotionToggle.hidden = scene === "neutral";
 }
+
+// Pause or resume the background without restarting its animations.
+function toggleWeatherMotion() {
+  const isPaused = weatherScene.toggleAttribute("data-paused");
+  const label = isPaused ? "ادامهٔ حرکت" : "توقف حرکت";
+
+  weatherMotionToggle.textContent = label;
+  weatherMotionToggle.setAttribute("aria-label", `${label} پس‌زمینه`);
+}
+
+weatherMotionToggle.addEventListener("click", toggleWeatherMotion);
 
 // Seven-day forecast elements.
 const forecastSection = document.getElementById("forecast-section");
