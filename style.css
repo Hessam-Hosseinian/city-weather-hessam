@@ -155,3 +155,9 @@ button:focus-visible {
   background: #eaf3fa;
   color: #1e40af;
 }
+
+/* Error message appearance */
+#message.error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
