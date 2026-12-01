@@ -312,18 +312,13 @@ body:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) {
   min-inline-size: 0;
 }
 
-/* Reserve space for the magnifier only in the opening view. */
-.container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) #city-input {
+/* Reserve space for the magnifier in the city search field. */
+#search-form #city-input {
   padding-inline-start: 2.5rem;
 }
 
-/* Leave the established search layout in place when results are visible. */
+/* Draw a magnifier inside the search field. */
 .search-glyph {
-  display: none;
-}
-
-/* Draw a magnifier inside the opening search field. */
-.container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) .search-glyph {
   display: block;
   position: absolute;
   inset-inline-start: 16px;
@@ -389,14 +384,19 @@ body:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) {
   background: var(--primary-hover);
 }
 
+/* Show a small response while a keyboard or pointer user presses the button. */
+#search-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
 /* Disabled button during API requests */
 #search-button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-/* Add a small weather dial beside the loading text in the opening view. */
-.container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) #search-button:disabled::after {
+/* Show the weather dial beside the search button's loading text. */
+#search-button:disabled::after {
   display: inline-block;
   inline-size: 0.75em;
   block-size: 0.75em;
@@ -409,7 +409,7 @@ body:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) {
   animation: welcome-dial-turn 700ms linear 4;
 }
 
-/* Turn the dial while the first search is in progress. */
+/* Turn the dial while a request is in progress. */
 @keyframes welcome-dial-turn {
   to {
     transform: rotate(1turn);
@@ -458,7 +458,7 @@ a:focus-visible {
 
 /* Smooth search button transitions */
 #search-button {
-  transition: background-color 0.2s;
+  transition: background-color 180ms ease, transform 180ms ease;
 }
 /* Page footer */
 .footer {
@@ -483,10 +483,12 @@ a:focus-visible {
 
 /* Application messages */
 #message:not(:empty) {
+  max-inline-size: 42rem;
   padding: var(--space-3) var(--space-4);
   margin-block-end: var(--space-4);
+  border: 1px solid var(--border);
   border-inline-start: 3px solid currentColor;
-  border-radius: var(--radius-small);
+  border-radius: var(--radius);
   background: var(--surface-tint);
   color: var(--primary);
 }
@@ -495,6 +497,23 @@ a:focus-visible {
 #message.error {
   background: #fff0ef;
   color: #982721;
+}
+
+/* Make the next action clear when the list is first revealed. */
+#search-results:not([hidden]) {
+  animation: panel-enter 280ms ease-out both;
+}
+
+/* Ease new content into view without shifting its layout. */
+@keyframes panel-enter {
+  from {
+    opacity: 0.55;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* City search results section */
@@ -520,16 +539,40 @@ a:focus-visible {
 
 /* Selectable city result */
 .city-item {
+  position: relative;
   display: block;
   width: 100%;
+  min-block-size: 48px;
   text-align: start;
   padding: var(--space-3) var(--space-4);
+  padding-inline-end: calc(var(--space-6) + var(--space-2));
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
-  border-radius: var(--radius-small);
+  border-radius: var(--radius);
   cursor: pointer;
   overflow-wrap: anywhere;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+/* Point toward the weather details in the RTL reading direction. */
+.city-item::after {
+  position: absolute;
+  inset-inline-end: var(--space-4);
+  inset-block-start: calc(50% - 4px);
+  inline-size: 7px;
+  block-size: 7px;
+  border-bottom: 1.5px solid currentColor;
+  border-left: 1.5px solid currentColor;
+  color: var(--primary);
+  content: "";
+  transform: rotate(45deg);
+  transition: translate 180ms ease;
+}
+
+/* Acknowledge the city choice before it is opened. */
+.city-item:is(:hover, :focus-visible)::after {
+  translate: -3px 0;
 }
 
 /* Highlight the active city result for pointer and keyboard users. */
@@ -809,17 +852,18 @@ a:focus-visible {
   min-block-size: 38px;
   padding: var(--space-1) var(--space-3);
   border: 1px solid var(--border);
-  border-radius: var(--radius-small);
+  border-radius: 999px;
   background: var(--surface);
   color: var(--text);
   font-size: 13px;
   cursor: pointer;
   max-width: 100%;
   overflow-wrap: anywhere;
+  transition: background-color 180ms ease, border-color 180ms ease;
 }
 
-/* Recent city button hover state */
-.recent-city:hover:not(:disabled) {
+/* Give recent city shortcuts the same feedback as search results. */
+.recent-city:is(:hover, :focus-visible):not(:disabled) {
   color: var(--primary);
   border-color: var(--primary);
   background: var(--surface-tint);
@@ -949,13 +993,17 @@ a:focus-visible {
   #city-input,
   #search-button,
   .search-glyph,
+  .city-item,
+  .city-item::after,
+  .recent-city,
   .weather-card {
     transition: none;
   }
 
   /* Show the opening panel and illustration without movement. */
   .container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) .welcome,
-  .container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) #search-button:disabled::after,
+  #search-button:disabled::after,
+  #search-results:not([hidden]),
   .welcome-cloud,
   .welcome-wind {
     animation: none;
@@ -966,6 +1014,16 @@ a:focus-visible {
   .welcome:focus-within .welcome-cloud:not(.welcome-cloud--distant),
   .welcome:focus-within .welcome-wind {
     translate: none;
+  }
+
+  /* Keep the city arrow still when focus or hover changes. */
+  .city-item:is(:hover, :focus-visible)::after {
+    translate: none;
+  }
+
+  /* Keep the search button stationary when pressed. */
+  #search-button:active:not(:disabled) {
+    transform: none;
   }
 
   /* Retain the focused glyph color without enlarging it. */
