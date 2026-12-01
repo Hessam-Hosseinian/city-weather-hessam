@@ -91,17 +91,22 @@ searchForm.addEventListener("submit", handleSearchSubmit);
 // Currently selected city.
 let selectedCity = null;
 
-// Fetch and display weather information for the selected city.
-async function selectCity(city) {
-  selectedCity = city;
+// Clear the displayed weather and its associated state.
+function clearDisplayedWeather() {
+  selectedCity = null;
   currentWeatherData = null;
-  searchResults.hidden = true;
-  cityList.replaceChildren();
-
   weatherCard.hidden = true;
   forecastSection.hidden = true;
-
   cacheStatus.textContent = "";
+  cacheStatus.classList.remove("stale");
+}
+
+// Fetch and display weather information for the selected city.
+async function selectCity(city) {
+  clearDisplayedWeather();
+  selectedCity = city;
+  searchResults.hidden = true;
+  cityList.replaceChildren();
 
   clearMessage();
   setSearchLoading(true);
@@ -120,9 +125,7 @@ async function selectCity(city) {
 
     clearMessage();
   } catch (error) {
-    weatherCard.hidden = true;
-    forecastSection.hidden = true;
-    currentWeatherData = null;
+    clearDisplayedWeather();
 
     showMessage("خطا در دریافت اطلاعات هواشناسی.", true);
 
@@ -169,6 +172,7 @@ function renderSearchResults(cities) {
 // Handle empty, single, and multiple city search results.
 async function handleSearchResults(cities) {
   if (cities.length === 0) {
+    clearDisplayedWeather();
     showMessage("شهری با این نام پیدا نشد", true);
     return;
   }
@@ -207,6 +211,7 @@ async function handleSearchSubmit(event) {
     const cities = await searchCities(city);
     await handleSearchResults(cities);
   } catch (error) {
+    clearDisplayedWeather();
     showMessage("خطا در دریافت اطلاعات. لطفاً دوباره تلاش کنید.", true);
 
     console.error(error);
