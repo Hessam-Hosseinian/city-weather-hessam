@@ -573,3 +573,12 @@ function formatTemperature(value) {
 
 // Currently displayed weather response.
 let currentWeatherData = null;
+
+// Persist the user's selected temperature unit.
+function saveTemperatureUnit() {
+  try {
+    localStorage.setItem(TEMPERATURE_UNIT_KEY, temperatureUnit);
+  } catch (error) {
+    console.warn("Unable to save temperature unit.", error);
+  }
+}
