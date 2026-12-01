@@ -552,3 +552,8 @@ function loadTemperatureUnit() {
 
 // Currently selected temperature unit.
 let temperatureUnit = loadTemperatureUnit();
+
+// Convert a Celsius temperature to Fahrenheit.
+function celsiusToFahrenheit(value) {
+  return (value * 9) / 5 + 32;
+}
