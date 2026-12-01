@@ -729,3 +729,6 @@ function setSearchLoading(isLoading) {
     button.disabled = isLoading;
   }
 }
+
+// Display saved recent cities on page initialization.
+renderRecentCities();
