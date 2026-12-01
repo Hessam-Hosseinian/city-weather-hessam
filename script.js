@@ -716,3 +716,16 @@ function renderRecentCities() {
     recentCitiesContainer.appendChild(button);
   }
 }
+
+// Update interactive controls during API requests.
+function setSearchLoading(isLoading) {
+  searchButton.disabled = isLoading;
+
+  searchButton.textContent = isLoading ? "در حال جستجو..." : "جستجو";
+
+  const recentButtons = recentCitiesContainer.querySelectorAll(".recent-city");
+
+  for (const button of recentButtons) {
+    button.disabled = isLoading;
+  }
+}
