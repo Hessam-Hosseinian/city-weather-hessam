@@ -306,3 +306,15 @@ button:focus-visible {
 .night .detail {
   background: rgba(255, 255, 255, 0.08);
 }
+
+/* Celsius and Fahrenheit toggle button */
+#unit-toggle {
+  margin-top: 20px;
+  padding: 6px 16px;
+  background: transparent;
+  border: 1px solid currentColor;
+  color: inherit;
+  border-radius: 8px;
+  cursor: pointer;
+  direction: ltr;
+}
