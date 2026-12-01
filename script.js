@@ -622,3 +622,6 @@ const RECENT_CITIES_KEY = USE_MOCK_DATA
   : "recent-cities";
 
 const MAX_RECENT_CITIES = 5;
+
+// Recent cities container.
+const recentCitiesContainer = document.getElementById("recent-cities");
