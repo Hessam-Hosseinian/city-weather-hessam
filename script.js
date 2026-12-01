@@ -276,6 +276,11 @@ function renderCurrentWeather(city, data) {
 
   weatherDescription.textContent = condition.description;
   weatherIcon.textContent = condition.icon;
-
+  applyWeatherTheme(current.is_day);
   weatherCard.hidden = false;
+}
+
+// Apply the appropriate day or night weather card theme.
+function applyWeatherTheme(isDay) {
+  weatherCard.classList.toggle("night", isDay === 0);
 }
