@@ -125,3 +125,15 @@ function createCityItem(city) {
 
   return item;
 }
+
+// Render city search results on the page.
+function renderSearchResults(cities) {
+  cityList.replaceChildren();
+
+  for (const city of cities) {
+    const item = createCityItem(city);
+    cityList.appendChild(item);
+  }
+
+  searchResults.hidden = false;
+}
