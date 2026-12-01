@@ -294,11 +294,6 @@ body:has(.weather-scene.is-night:not([hidden])) .weather-attribution a {
   to { background-position: 0 var(--tile); }
 }
 
-/* Freeze the sky in place instead of resetting the animation. */
-.weather-scene[data-paused] > span {
-  animation-play-state: paused;
-}
-
 /* Main page container */
 .container {
   width: min(1120px, 100% - 32px);
@@ -670,7 +665,7 @@ a:focus-visible {
 }
 
 /* Keep the keyboard outline legible on the night card. */
-.night :is(#unit-toggle, #weather-motion-toggle):focus-visible {
+.night #unit-toggle:focus-visible {
   outline-color: currentColor;
 }
 
@@ -1002,32 +997,6 @@ a:focus-visible {
   background: color-mix(in srgb, currentColor 10%, transparent);
 }
 
-/* Let the cache badge and background control wrap on small screens. */
-.weather-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: var(--space-2);
-}
-
-/* Give the background control the same surface as the cache badge. */
-#weather-motion-toggle {
-  min-block-size: 34px;
-  margin-block-start: var(--space-3);
-  padding-inline: var(--space-2);
-  border: 1px solid var(--weather-stroke);
-  border-radius: var(--radius-small);
-  background: var(--weather-detail);
-  color: inherit;
-  font-size: 0.8125rem;
-  cursor: pointer;
-}
-
-/* Use the active sky palette for hover feedback. */
-#weather-motion-toggle:hover {
-  background: var(--weather-decor);
-}
-
 /* Cached weather data status */
 #cache-status {
   inline-size: fit-content;
@@ -1332,11 +1301,6 @@ a:focus-visible {
 
 /* Respect the operating system preference for reduced motion. */
 @media (prefers-reduced-motion: reduce) {
-  /* Do not offer a playback control when the user's preference keeps the sky still. */
-  #weather-motion-toggle {
-    display: none;
-  }
-
   /* Remove decorative transitions without hiding state changes. */
   #city-input,
   #search-button,
