@@ -485,3 +485,12 @@ button:focus-visible {
     padding-top: 0;
   }
 }
+
+/* Warning appearance for stale cached weather data */
+#cache-status.stale {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 10px 12px;
+  border-radius: 8px;
+  opacity: 1;
+}
