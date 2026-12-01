@@ -872,6 +872,14 @@ a:focus-visible {
   margin-block-end: var(--space-5);
 }
 
+/* Share the summary height between the weather symbol and the data status. */
+.weather-aside {
+  display: grid;
+  justify-items: end;
+  gap: var(--space-2);
+  max-inline-size: min(21rem, 36vw);
+}
+
 /* Let long city names wrap within the summary column. */
 .weather-summary {
   min-inline-size: 0;
@@ -1207,7 +1215,6 @@ a:focus-visible {
 #cache-status {
   inline-size: fit-content;
   max-inline-size: 100%;
-  margin-block-start: var(--space-3);
   padding: var(--space-1) var(--space-2);
   border: 1px solid var(--weather-stroke);
   border-radius: var(--radius-small);
@@ -1367,6 +1374,25 @@ a:focus-visible {
   color: var(--primary);
   border-color: var(--primary);
   background: var(--surface-tint);
+}
+
+/* Keep the status readable without reserving a wide column on small screens. */
+@media (width < 850px) {
+  /* Use two summary columns and let the cache status span both. */
+  .weather-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  /* Put the icon and the status on the summary grid. */
+  .weather-aside {
+    display: contents;
+  }
+
+  /* Give long stale-cache messages the full card width. */
+  #cache-status {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Responsive layout for screens narrower than 600px */
@@ -1592,11 +1618,6 @@ a:focus-visible {
   /* Keep metric labels and values readable in a shallower row. */
   .detail {
     padding-block: var(--space-1);
-  }
-
-  /* Bring the status badge closer to the metrics. */
-  #cache-status {
-    margin-block-start: var(--space-2);
   }
 
   /* Tighten the space above the seven forecast days. */
