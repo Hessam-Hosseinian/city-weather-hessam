@@ -330,3 +330,16 @@ button:focus-visible {
 #cache-status:empty {
   display: none;
 }
+
+/* Seven-day forecast heading */
+#forecast-section h2 {
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+/* Seven equal-width forecast columns */
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+}
