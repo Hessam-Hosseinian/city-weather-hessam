@@ -17,7 +17,7 @@ University of Technology.
 - Celsius and Fahrenheit conversion
 - Recent five cities history
 - Loading states and error handling
-- Mock data support for development
+- Labelled mock data for development, with separate recent cities and no weather cache writes
 
 ## Technologies
 
@@ -62,7 +62,24 @@ The production version uses the live API.
 ## Weather Data
 
 Weather data is provided by [Open-Meteo](https://open-meteo.com/)
-under the CC BY 4.0 data license.
+under the [CC BY 4.0 licence](https://creativecommons.org/licenses/by/4.0/).
+The app rounds temperatures for display and can convert them from Celsius to Fahrenheit.
+
+## Verification
+
+- Search in Persian or English, select a city, and check that seven days appear.
+- At 599px the forecast should form seven rows. At 600px it should fit in one row.
+- Repeat a city selection within 30 minutes to check the cache message.
+- Change the temperature unit and reload to check that the choice persists.
+- Use Tab and Enter to search and select results. Check the focus indicator
+  and confirm that the weather heading receives focus after a successful selection.
+
+## Submission
+
+- [Public repository](https://github.com/Hessam-Hosseinian/city-weather-hessam)
+- [GitHub Pages](https://hessam-hosseinian.github.io/city-weather-hessam/)
+
+The submission links are also listed in `submission.txt`.
 
 ## Author
 
