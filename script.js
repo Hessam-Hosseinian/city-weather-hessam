@@ -139,15 +139,49 @@ function renderSearchResults(cities) {
 }
 // Handle empty, single, and multiple city search results.
 function handleSearchResults(cities) {
-    if (cities.length === 0) {
-        showMessage("شهری با این نام پیدا نشد", true);
-        return;
-    }
+  if (cities.length === 0) {
+    showMessage("شهری با این نام پیدا نشد", true);
+    return;
+  }
 
-    if (cities.length === 1) {
-        selectCity(cities[0]);
-        return;
-    }
+  if (cities.length === 1) {
+    selectCity(cities[0]);
+    return;
+  }
 
-    renderSearchResults(cities);
+  renderSearchResults(cities);
+}
+
+// Handle the complete city search workflow.
+async function handleSearchSubmit(event) {
+  event.preventDefault();
+
+  if (searchButton.disabled) {
+    return;
+  }
+
+  clearMessage();
+
+  searchResults.hidden = true;
+  cityList.replaceChildren();
+
+  const city = cityInput.value.trim();
+
+  if (!city) {
+    showMessage("لطفاً نام شهر را وارد کنید.", true);
+    return;
+  }
+
+  setSearchLoading(true);
+
+  try {
+    const cities = await searchCities(city);
+    handleSearchResults(cities);
+  } catch (error) {
+    showMessage("خطا در دریافت اطلاعات. لطفاً دوباره تلاش کنید.", true);
+
+    console.error(error);
+  } finally {
+    setSearchLoading(false);
+  }
 }
