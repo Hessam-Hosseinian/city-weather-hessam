@@ -103,3 +103,16 @@ input {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* Highlight focused search input */
+#city-input:focus {
+  border-color: var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Visible keyboard focus for buttons */
+button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
