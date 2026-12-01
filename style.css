@@ -190,7 +190,8 @@ button:focus-visible {
 
 /* City search results section */
 #search-results {
-  margin-bottom: 24px;
+  max-inline-size: 42rem;
+  margin-block-end: var(--space-5);
 }
 
 /* Search results heading */
@@ -212,20 +213,20 @@ button:focus-visible {
 .city-item {
   display: block;
   width: 100%;
-  text-align: right;
-  padding: 14px 18px;
+  text-align: start;
+  padding: var(--space-3) var(--space-4);
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-small);
   cursor: pointer;
   overflow-wrap: anywhere;
 }
 
-/* City result hover state */
-.city-item:hover {
+/* Highlight the active city result for pointer and keyboard users. */
+.city-item:is(:hover, :focus-visible) {
   border-color: var(--primary);
-  background: #eff6ff;
+  background: var(--surface-tint);
 }
 
 /* City name */
@@ -235,8 +236,13 @@ button:focus-visible {
 
 /* City province and country */
 .city-item span {
-  font-size: 13px;
+  font-size: 0.875rem;
   color: var(--muted);
+}
+
+/* Omit the secondary line when the API provides no location details. */
+.city-item span:empty {
+  display: none;
 }
 
 /* Current weather card */
