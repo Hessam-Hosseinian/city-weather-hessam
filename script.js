@@ -335,3 +335,47 @@ function createElement(tag, className, text) {
 
   return element;
 }
+
+// Create a forecast card for a single day.
+function createForecastCard(day, index) {
+  const card = document.createElement("article");
+  card.className = "forecast-card";
+
+  const condition = getWeatherCondition(day.weatherCode);
+
+  const dayName = createElement(
+    "span",
+    "forecast-day",
+    index === 0 ? "امروز" : getWeekdayName(day.date),
+  );
+
+  const icon = createElement("span", "forecast-icon", condition.icon);
+
+  icon.title = condition.description;
+
+  const maxTemperature = createElement(
+    "span",
+    "forecast-max",
+    formatTemperature(day.maxTemperature),
+  );
+
+  maxTemperature.title = "بیشترین دما";
+
+  const minTemperature = createElement(
+    "span",
+    "forecast-min",
+    formatTemperature(day.minTemperature),
+  );
+
+  minTemperature.title = "کمترین دما";
+
+  const rain = createElement(
+    "span",
+    "forecast-rain",
+    `بارش: ${day.precipitation}٪`,
+  );
+
+  card.append(dayName, icon, maxTemperature, minTemperature, rain);
+
+  return card;
+}
