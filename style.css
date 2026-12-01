@@ -28,3 +28,9 @@ body {
   line-height: 1.8;
   min-height: 100vh;
 }
+
+/* Inherit the page font in form controls */
+button,
+input {
+  font: inherit;
+}
