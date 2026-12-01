@@ -88,13 +88,8 @@ body:has(.weather-scene.is-night:not([hidden])) {
 }
 
 /* Match secondary text to the dark sky. */
-body:has(.weather-scene.is-night:not([hidden])) :is(.header p, .weather-attribution) {
+body:has(.weather-scene.is-night:not([hidden])) .header p {
   color: #d0e1f1;
-}
-
-/* Keep attribution links readable independently of the card palette. */
-body:has(.weather-scene.is-night:not([hidden])) .weather-attribution a {
-  color: #c3e3ff;
 }
 
 /* Set a clear blue sky with a warm daylight horizon. */
@@ -1025,19 +1020,6 @@ a:focus-visible {
   font-size: 1.25rem;
   line-height: 1.4;
   margin-bottom: 16px;
-}
-
-/* Align the data attribution with the forecast and footer spacing. */
-.weather-attribution {
-  margin-block-start: var(--space-4);
-  color: var(--muted);
-  font-size: 13px;
-}
-
-/* Make attribution links identifiable without relying on color. */
-.weather-attribution a {
-  color: var(--primary);
-  text-underline-offset: 0.18em;
 }
 
 /* Seven equal-width forecast columns */
