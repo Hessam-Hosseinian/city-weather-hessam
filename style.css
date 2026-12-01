@@ -42,7 +42,10 @@ body {
   color: var(--text);
   font-size: 1rem;
   line-height: 1.65;
-  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
 }
 
 /* Inherit the page font in form controls */
@@ -58,20 +61,9 @@ input {
 /* Main page container */
 .container {
   width: min(1120px, 100% - 32px);
+  flex: 1;
   margin: 0 auto;
   padding-block: clamp(var(--space-5), 4vw, var(--space-7)) var(--space-6);
-}
-
-/* Keep the footer at the bottom while the opening view has little content. */
-body:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) {
-  display: flex;
-  flex-direction: column;
-  min-block-size: 100svh;
-}
-
-/* Let the main region fill the space above the footer in the opening view. */
-.container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) {
-  flex: 1;
 }
 
 /* Group the title and search in one panel until the app shows results. */
@@ -462,12 +454,12 @@ a:focus-visible {
 }
 /* Page footer */
 .footer {
-  margin-top: 40px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
+  padding: var(--space-4);
+  border-block-start: 1px solid var(--border);
+  background: var(--surface-tint);
   text-align: center;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.8125rem;
 }
 
 /* GitHub profile link */
@@ -799,9 +791,9 @@ a:focus-visible {
   margin-bottom: 16px;
 }
 
-/* Credit the forecast data and describe the unit conversion. */
+/* Align the data attribution with the forecast and footer spacing. */
 .weather-attribution {
-  margin-top: 16px;
+  margin-block-start: var(--space-4);
   color: var(--muted);
   font-size: 13px;
 }
