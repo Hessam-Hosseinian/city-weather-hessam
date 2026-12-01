@@ -494,3 +494,15 @@ button:focus-visible {
   border-radius: 8px;
   opacity: 1;
 }
+
+/* Disabled recent city shortcuts during requests */
+.recent-city:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Prevent hover styling on disabled shortcuts */
+.recent-city:disabled:hover {
+  color: var(--muted);
+  border-color: var(--border);
+}
