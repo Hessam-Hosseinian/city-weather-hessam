@@ -582,3 +582,20 @@ function saveTemperatureUnit() {
     console.warn("Unable to save temperature unit.", error);
   }
 }
+
+// Temperature unit toggle element.
+const unitToggle = document.getElementById("unit-toggle");
+
+// Update the button label according to the selected unit.
+function updateUnitToggle() {
+  unitToggle.textContent = temperatureUnit === "C" ? "°C → °F" : "°F → °C";
+
+  unitToggle.setAttribute(
+    "aria-label",
+    temperatureUnit === "C"
+      ? "تغییر واحد دما به فارنهایت"
+      : "تغییر واحد دما به سلسیوس",
+  );
+}
+
+updateUnitToggle();
