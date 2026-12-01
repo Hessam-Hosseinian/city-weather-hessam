@@ -59,11 +59,11 @@ input {
 .container {
   width: min(1120px, 100% - 32px);
   margin: 0 auto;
-  padding: 48px 0;
+  padding-block: clamp(var(--space-5), 4vw, var(--space-7)) var(--space-6);
 }
 /* Page header */
 .header {
-  margin-bottom: 32px;
+  margin-block-end: clamp(var(--space-4), 3vw, var(--space-6));
 }
 
 /* Main page title */
@@ -75,6 +75,7 @@ input {
 
 /* Page subtitle */
 .header p {
+  margin-block-start: var(--space-2);
   color: var(--muted);
   font-size: 0.9375rem;
 }
@@ -456,10 +457,6 @@ button:focus-visible {
 
 /* Responsive layout for screens narrower than 600px */
 @media (width < 600px) {
-  .container {
-    padding: 24px 0;
-  }
-
   #search-form {
     gap: 8px;
   }
