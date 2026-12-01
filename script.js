@@ -703,3 +703,14 @@ function createRecentCityButton(city) {
 
   return button;
 }
+
+// Render recently viewed city shortcuts.
+function renderRecentCities() {
+  recentCitiesContainer.replaceChildren();
+
+  for (const city of recentCities) {
+    const button = createRecentCityButton(city);
+
+    recentCitiesContainer.appendChild(button);
+  }
+}
