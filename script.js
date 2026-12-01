@@ -472,3 +472,17 @@ function isCacheValid(entry) {
 
   return age >= 0 && age < CACHE_DURATION;
 }
+
+// Cache status element.
+const cacheStatus = document.getElementById("cache-status");
+
+// Display information about the source of weather data.
+function renderCacheStatus(result) {
+  if (result.source === "cache") {
+    const age = getCacheAge(result.timestamp);
+
+    cacheStatus.textContent = `داده از حافظه موقت، دریافت‌شده ${age} دقیقه پیش`;
+  } else {
+    cacheStatus.textContent = "";
+  }
+}
