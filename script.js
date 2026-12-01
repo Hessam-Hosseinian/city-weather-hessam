@@ -195,3 +195,29 @@ const weatherDescription = document.getElementById("weather-description");
 const feelsLike = document.getElementById("feels-like");
 const humidity = document.getElementById("humidity");
 const windSpeed = document.getElementById("wind-speed");
+
+// Build the forecast API URL for the selected coordinates.
+function buildForecastURL(latitude, longitude) {
+  const params = new URLSearchParams({
+    latitude: latitude,
+    longitude: longitude,
+    current: [
+      "temperature_2m",
+      "apparent_temperature",
+      "relative_humidity_2m",
+      "wind_speed_10m",
+      "weather_code",
+      "is_day",
+    ].join(","),
+    daily: [
+      "weather_code",
+      "temperature_2m_max",
+      "temperature_2m_min",
+      "precipitation_probability_max",
+    ].join(","),
+    timezone: "auto",
+    forecast_days: "7",
+  });
+
+  return `${FORECAST_API}?${params.toString()}`;
+}
