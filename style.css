@@ -97,3 +97,9 @@ input {
 #search-button:hover:not(:disabled) {
   background: var(--primary-hover);
 }
+
+/* Disabled button during API requests */
+#search-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
