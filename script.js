@@ -230,3 +230,17 @@ async function fetchWeather(city) {
 
   return await fetchJSON(url);
 }
+
+// WMO weather condition groups.
+const WEATHER_CODES = [
+  { codes: [0], description: "صاف", icon: "☀️" },
+  { codes: [1, 2], description: "کمی ابری", icon: "⛅" },
+  { codes: [3], description: "ابری", icon: "☁️" },
+  { codes: [45, 48], description: "مه", icon: "🌫️" },
+  { codes: [51, 53, 55, 56, 57], description: "نم‌نم باران", icon: "🌦️" },
+  { codes: [61, 63, 65, 66, 67], description: "باران", icon: "🌧️" },
+  { codes: [71, 73, 75, 77], description: "برف", icon: "❄️" },
+  { codes: [80, 81, 82], description: "رگبار باران", icon: "🌧️" },
+  { codes: [85, 86], description: "رگبار برف", icon: "🌨️" },
+  { codes: [95, 96, 99], description: "رعد و برق", icon: "⛈️" },
+];
