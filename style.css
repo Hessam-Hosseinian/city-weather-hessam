@@ -1401,3 +1401,81 @@ a:focus-visible {
   max-width: 100%;
   overflow-wrap: anywhere;
 }
+
+/* Apply pointer feedback only where a device supports hover. */
+@media (hover: hover) {
+  /* Clarify the search field before the user focuses it. */
+  #city-input:hover:not(:focus) {
+    border-color: var(--primary);
+  }
+
+  /* Highlight a forecast day for easier comparison without a button cursor. */
+  .forecast-card:hover {
+    border-color: var(--control-border);
+    background: var(--surface-tint);
+  }
+
+  /* Use the active card palette to distinguish the metric under the pointer. */
+  .detail:hover {
+    background: var(--weather-decor);
+  }
+}
+
+/* Add small lifts for hover users who allow motion. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* Keep the lift separate from the existing button and card styling. */
+  .forecast-card,
+  .recent-city {
+    transition: translate 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  }
+
+  /* Lift the hovered forecast card or active city shortcut. */
+  .forecast-card:hover,
+  .recent-city:hover:not(:disabled) {
+    translate: 0 -2px;
+  }
+
+  /* Draw attention to the search action without changing its layout. */
+  #search-button:hover:not(:disabled, :active) {
+    transform: translateY(-1px);
+  }
+}
+
+/* Paint the mouse-following highlight beneath the contents of each panel. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Limit the spotlight to the welcome surface and current weather card. */
+  .container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) .welcome,
+  .weather-card {
+    position: relative;
+    isolation: isolate;
+    --spotlight-color: rgb(255 255 255 / 82%);
+  }
+
+  /* Adjust the highlight so it stays soft on the dark surface. */
+  .weather-card.night {
+    --spotlight-color: rgb(104 165 217 / 28%);
+  }
+
+  /* Place the gradient at the current pointer position without blocking input. */
+  .container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) .welcome::after,
+  .weather-card::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      240px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+      var(--spotlight-color), transparent 100%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+    content: "";
+  }
+
+  /* Show the gradient only after a real mouse movement. */
+  .container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) .welcome[data-spotlight]::after,
+  .weather-card[data-spotlight]::after {
+    opacity: 1;
+  }
+}

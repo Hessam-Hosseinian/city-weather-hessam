@@ -832,3 +832,42 @@ renderRecentCities();
 function formatMeasurement(value, unit) {
   return Number.isFinite(value) ? `${value}${unit}` : "—";
 }
+
+// Match the user's motion preference for the pointer spotlight.
+const pointerSpotlightMedia = matchMedia("(prefers-reduced-motion: no-preference)");
+
+// Follow the mouse at most once per frame without changing the layout.
+function enablePointerSpotlight(panel) {
+  let frameId;
+
+  // Move the highlight to the latest pointer position relative to the panel.
+  function moveSpotlight(event) {
+    if (event.pointerType !== "mouse" || !pointerSpotlightMedia.matches) {
+      return;
+    }
+
+    cancelAnimationFrame(frameId);
+    frameId = requestAnimationFrame(() => {
+      const bounds = panel.getBoundingClientRect();
+      panel.style.setProperty("--spotlight-x", `${event.clientX - bounds.left}px`);
+      panel.style.setProperty("--spotlight-y", `${event.clientY - bounds.top}px`);
+      panel.setAttribute("data-spotlight", "");
+    });
+  }
+
+  // Fade the highlight when the pointer leaves or its interaction is cancelled.
+  function hideSpotlight() {
+    cancelAnimationFrame(frameId);
+    panel.removeAttribute("data-spotlight");
+  }
+
+  panel.addEventListener("pointerenter", moveSpotlight);
+  panel.addEventListener("pointermove", moveSpotlight);
+  panel.addEventListener("pointerleave", hideSpotlight);
+  panel.addEventListener("pointercancel", hideSpotlight);
+}
+
+// Add the effect to the opening panel and the current weather card.
+for (const panel of document.querySelectorAll(".welcome, #current-weather")) {
+  enablePointerSpotlight(panel);
+}
