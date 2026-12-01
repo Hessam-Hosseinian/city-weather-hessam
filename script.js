@@ -18,3 +18,9 @@ const message = document.getElementById("message");
 // City search result elements.
 const searchResults = document.getElementById("search-results");
 const cityList = document.getElementById("city-list");
+
+// Display an informational or error message.
+function showMessage(text, isError = false) {
+  message.textContent = text;
+  message.classList.toggle("error", isError);
+}
