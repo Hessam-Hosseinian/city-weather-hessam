@@ -343,3 +343,17 @@ button:focus-visible {
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 12px;
 }
+
+/* Individual forecast card */
+.forecast-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 20px 8px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
