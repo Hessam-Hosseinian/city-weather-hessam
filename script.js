@@ -97,8 +97,11 @@ async function selectCity(city) {
 
   searchResults.hidden = true;
   cityList.replaceChildren();
+
   weatherCard.hidden = true;
   forecastSection.hidden = true;
+
+  cacheStatus.textContent = "";
 
   clearMessage();
   setSearchLoading(true);
@@ -106,10 +109,11 @@ async function selectCity(city) {
   showMessage("در حال دریافت اطلاعات هواشناسی...");
 
   try {
-    const data = await fetchWeather(city);
+    const result = await getWeatherWithCache(city);
 
-    renderCurrentWeather(city, data);
-    renderForecast(data);
+    renderCurrentWeather(city, result.data);
+    renderForecast(result.data);
+    renderCacheStatus(result);
 
     clearMessage();
   } catch (error) {
