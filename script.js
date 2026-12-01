@@ -849,8 +849,17 @@ function enablePointerSpotlight(panel) {
     cancelAnimationFrame(frameId);
     frameId = requestAnimationFrame(() => {
       const bounds = panel.getBoundingClientRect();
-      panel.style.setProperty("--spotlight-x", `${event.clientX - bounds.left}px`);
-      panel.style.setProperty("--spotlight-y", `${event.clientY - bounds.top}px`);
+
+      if (!bounds.width || !bounds.height) {
+        return;
+      }
+
+      const x = event.clientX - bounds.left;
+      const y = event.clientY - bounds.top;
+      panel.style.setProperty("--spotlight-x", `${x}px`);
+      panel.style.setProperty("--spotlight-y", `${y}px`);
+      panel.style.setProperty("--spotlight-drift-x", `${(x / bounds.width - 0.5) * 12}px`);
+      panel.style.setProperty("--spotlight-drift-y", `${(y / bounds.height - 0.5) * 12}px`);
       panel.setAttribute("data-spotlight", "");
     });
   }
@@ -865,6 +874,7 @@ function enablePointerSpotlight(panel) {
   panel.addEventListener("pointermove", moveSpotlight);
   panel.addEventListener("pointerleave", hideSpotlight);
   panel.addEventListener("pointercancel", hideSpotlight);
+  pointerSpotlightMedia.addEventListener("change", hideSpotlight);
 }
 
 // Add the effect to the opening panel and the current weather card.

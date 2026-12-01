@@ -1448,12 +1448,13 @@ a:focus-visible {
   .weather-card {
     position: relative;
     isolation: isolate;
-    --spotlight-color: rgb(255 255 255 / 82%);
+    --spotlight-size: clamp(16rem, 34vw, 25rem);
+    --spotlight-color: rgb(255 255 255 / 60%);
   }
 
   /* Adjust the highlight so it stays soft on the dark surface. */
   .weather-card.night {
-    --spotlight-color: rgb(104 165 217 / 28%);
+    --spotlight-color: rgb(119 179 226 / 22%);
   }
 
   /* Place the gradient at the current pointer position without blocking input. */
@@ -1463,13 +1464,15 @@ a:focus-visible {
     z-index: -1;
     inset: 0;
     border-radius: inherit;
-    background: radial-gradient(
-      240px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
-      var(--spotlight-color), transparent 100%
-    );
+    background-image: radial-gradient(circle closest-side, var(--spotlight-color), transparent);
+    background-repeat: no-repeat;
+    background-size: var(--spotlight-size) var(--spotlight-size);
+    background-position:
+      calc(var(--spotlight-x, 50%) - var(--spotlight-size) / 2)
+      calc(var(--spotlight-y, 50%) - var(--spotlight-size) / 2);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 180ms ease;
+    transition: opacity 180ms ease, background-position 120ms ease-out;
     content: "";
   }
 
@@ -1477,5 +1480,20 @@ a:focus-visible {
   .container:not(:has(#search-results:not([hidden]), #current-weather:not([hidden]))) .welcome[data-spotlight]::after,
   .weather-card[data-spotlight]::after {
     opacity: 1;
+  }
+
+  /* Let the decorative art ease back to center when the mouse leaves. */
+  .welcome-art,
+  #weather-icon {
+    transition: transform 230ms ease-out;
+  }
+
+  /* Move only the weather illustration, keeping the data and controls still. */
+  .welcome[data-spotlight] .welcome-art,
+  .weather-card[data-spotlight] #weather-icon {
+    transform: translate(
+      clamp(-6px, var(--spotlight-drift-x, 0px), 6px),
+      clamp(-6px, var(--spotlight-drift-y, 0px), 6px)
+    );
   }
 }
