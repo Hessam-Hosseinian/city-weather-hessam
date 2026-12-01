@@ -137,3 +137,17 @@ function renderSearchResults(cities) {
 
   searchResults.hidden = false;
 }
+// Handle empty, single, and multiple city search results.
+function handleSearchResults(cities) {
+    if (cities.length === 0) {
+        showMessage("شهری با این نام پیدا نشد", true);
+        return;
+    }
+
+    if (cities.length === 1) {
+        selectCity(cities[0]);
+        return;
+    }
+
+    renderSearchResults(cities);
+}
