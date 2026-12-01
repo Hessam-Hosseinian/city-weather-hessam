@@ -58,3 +58,12 @@ function buildSearchURL(city) {
 
   return `${GEOCODING_API}?${params.toString()}`;
 }
+
+// Search for cities using mock data or the real API.
+async function searchCities(city) {
+  const url = USE_MOCK_DATA ? MOCK_SEARCH_URL : buildSearchURL(city);
+
+  const data = await fetchJSON(url);
+
+  return data.results ?? [];
+}
