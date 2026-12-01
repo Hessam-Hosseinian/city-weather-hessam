@@ -379,3 +379,19 @@ function createForecastCard(day, index) {
 
   return card;
 }
+
+
+// Render all seven daily forecast cards.
+function renderForecast(data) {
+    const days = parseDailyForecast(data.daily);
+
+    forecastList.replaceChildren();
+
+    days.forEach((day, index) => {
+        const card = createForecastCard(day, index);
+
+        forecastList.appendChild(card);
+    });
+
+    forecastSection.hidden = false;
+}
