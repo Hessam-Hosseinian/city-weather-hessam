@@ -486,3 +486,25 @@ function renderCacheStatus(result) {
     cacheStatus.textContent = "";
   }
 }
+
+// Retrieve fresh weather data from cache or the API.
+async function getWeatherWithCache(city) {
+  const cached = getWeatherCache(city);
+
+  if (isCacheValid(cached)) {
+    return {
+      data: cached.data,
+      timestamp: cached.timestamp,
+      source: "cache",
+    };
+  }
+
+  const data = await fetchWeather(city);
+
+  saveWeatherCache(city, data);
+
+  return {
+    data: data,
+    source: USE_MOCK_DATA ? "mock" : "network",
+  };
+}
