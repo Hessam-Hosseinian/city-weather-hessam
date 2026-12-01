@@ -354,16 +354,31 @@ button:focus-visible {
   overflow-wrap: anywhere;
 }
 
+/* Keep the unit control beside the temperature when the card has room. */
+.temperature-reading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
 /* Celsius and Fahrenheit toggle button */
 #unit-toggle {
-  margin-top: 20px;
-  padding: 6px 16px;
+  min-block-size: 44px;
+  padding: var(--space-1) var(--space-2);
+  font-size: 0.875rem;
+  white-space: nowrap;
   background: transparent;
   border: 1px solid currentColor;
   color: inherit;
-  border-radius: 8px;
+  border-radius: var(--radius-small);
   cursor: pointer;
   direction: ltr;
+}
+
+/* Give the unit control feedback in both weather themes. */
+#unit-toggle:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
 }
 
 /* Cached weather data status */

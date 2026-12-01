@@ -47,7 +47,10 @@
           <div class="weather-summary">
             <h2 id="city-name"></h2>
             <div class="temperature">
-              <span id="current-temperature"></span>
+              <div class="temperature-reading">
+                <span id="current-temperature"></span>
+                <button type="button" id="unit-toggle">°C / °F</button>
+              </div>
               <p id="weather-description"></p>
             </div>
           </div>
@@ -71,7 +74,6 @@
           </div>
         </div>
 
-        <button type="button" id="unit-toggle">°C / °F</button>
         <p id="cache-status"></p>
       </section>
 
