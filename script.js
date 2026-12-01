@@ -425,3 +425,34 @@ function saveWeatherCache(city, data) {
     console.warn("Unable to save weather cache.", error);
   }
 }
+
+// Retrieve a stored weather response from localStorage.
+function getWeatherCache(city) {
+  if (USE_MOCK_DATA) {
+    return null;
+  }
+
+  try {
+    const stored = localStorage.getItem(getCacheKey(city));
+
+    if (!stored) {
+      return null;
+    }
+
+    const entry = JSON.parse(stored);
+
+    if (
+      !Number.isFinite(entry?.timestamp) ||
+      !entry?.data?.current ||
+      !entry?.data?.daily
+    ) {
+      return null;
+    }
+
+    return entry;
+  } catch (error) {
+    console.warn("Unable to read weather cache.", error);
+
+    return null;
+  }
+}
