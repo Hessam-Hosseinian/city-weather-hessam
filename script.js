@@ -667,3 +667,16 @@ function saveRecentCities() {
     console.warn("Unable to save recent cities.", error);
   }
 }
+
+// Add a city to the beginning of the recent cities history.
+function addRecentCity(city) {
+  recentCities = recentCities.filter(
+    (item) => getCacheKey(item) !== getCacheKey(city),
+  );
+
+  recentCities.unshift(city);
+
+  recentCities = recentCities.slice(0, MAX_RECENT_CITIES);
+
+  saveRecentCities();
+}
