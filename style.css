@@ -11,7 +11,7 @@
   --muted: #4e6278;
   --border: #dce5ed;
   --surface-tint: #eef4fa;
-  --control-border: #8a9eb2;
+  --control-border: #768ca2;
   --day-surface: #eaf3fa;
   --day-text: #173c60;
   --night-surface: #192e45;
@@ -141,6 +141,28 @@ input {
 button:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
+}
+
+/* Outline new result headings and linked controls when using the keyboard. */
+[tabindex="-1"]:focus-visible,
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Keep the keyboard outline legible on the night card. */
+.night #unit-toggle:focus-visible {
+  outline-color: currentColor;
+}
+
+/* Make forecast labels available to assistive technology. */
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Smooth search input transitions */
@@ -482,6 +504,11 @@ button:focus-visible {
   font-size: 13px;
 }
 
+/* Keep the probability and percent sign together inside the RTL label. */
+.forecast-rain-value {
+  white-space: nowrap;
+}
+
 /* Recently viewed cities layout */
 #recent-cities:not(:empty) {
   display: flex;
@@ -609,6 +636,16 @@ button:focus-visible {
 
   .forecast-rain {
     font-size: 11px;
+  }
+}
+
+/* Respect the operating system preference for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  /* Remove decorative transitions without hiding state changes. */
+  #city-input,
+  #search-button,
+  .weather-card {
+    transition: none;
   }
 }
 

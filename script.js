@@ -18,6 +18,7 @@ const message = document.getElementById("message");
 // City search result elements.
 const searchResults = document.getElementById("search-results");
 const cityList = document.getElementById("city-list");
+const searchResultsTitle = document.getElementById("search-results-title");
 
 // Display an informational or error message.
 function showMessage(text, isError = false) {
@@ -101,6 +102,16 @@ function clearDisplayedWeather() {
   cacheStatus.classList.remove("stale");
 }
 
+// Move focus to new content when it has not moved to another control.
+function focusSearchOutcome(heading) {
+  if (
+    document.activeElement === document.body ||
+    document.activeElement === cityInput
+  ) {
+    heading.focus();
+  }
+}
+
 // Fetch and display weather information for the selected city.
 async function selectCity(city) {
   clearDisplayedWeather();
@@ -124,6 +135,7 @@ async function selectCity(city) {
     renderRecentCities();
 
     clearMessage();
+    focusSearchOutcome(cityName);
   } catch (error) {
     clearDisplayedWeather();
 
@@ -168,6 +180,7 @@ function renderSearchResults(cities) {
   }
 
   searchResults.hidden = false;
+  focusSearchOutcome(searchResultsTitle);
 }
 // Handle empty, single, and multiple city search results.
 async function handleSearchResults(cities) {
@@ -361,13 +374,15 @@ function createForecastCard(day, index) {
   const condition = getWeatherCondition(day.weatherCode);
 
   const dayName = createElement(
-    "span",
+    "h3",
     "forecast-day",
     index === 0 ? "امروز" : getWeekdayName(day.date),
   );
 
   const icon = createElement("span", "forecast-icon", condition.icon);
 
+  icon.setAttribute("role", "img");
+  icon.setAttribute("aria-label", condition.description);
   icon.title = condition.description;
 
   const maxTemperature = createElement(
@@ -376,7 +391,7 @@ function createForecastCard(day, index) {
     formatTemperature(day.maxTemperature),
   );
 
-  maxTemperature.title = "بیشترین دما";
+  maxTemperature.prepend(createElement("span", "visually-hidden", "بیشترین دما: "));
 
   const minTemperature = createElement(
     "span",
@@ -384,13 +399,20 @@ function createForecastCard(day, index) {
     formatTemperature(day.minTemperature),
   );
 
-  minTemperature.title = "کمترین دما";
+  minTemperature.prepend(createElement("span", "visually-hidden", "کمترین دما: "));
 
   const rain = createElement(
     "span",
     "forecast-rain",
-    `بارش: ${formatMeasurement(day.precipitation, "٪")}`,
+    "بارش: ",
   );
+  const rainValue = createElement(
+    "bdi",
+    "forecast-rain-value",
+    formatMeasurement(day.precipitation, "%"),
+  );
+  rainValue.dir = "ltr";
+  rain.append(rainValue);
 
   card.append(dayName, icon, maxTemperature, minTemperature, rain);
 
@@ -744,9 +766,9 @@ function createRecentCityButton(city) {
 
   button.type = "button";
 
-  button.title = [city.name, city.admin1, city.country]
-    .filter(Boolean)
-    .join("، ");
+  const location = [city.name, city.admin1, city.country].filter(Boolean).join("، ");
+  button.title = location;
+  button.setAttribute("aria-label", location);
 
   button.disabled = searchButton.disabled;
 

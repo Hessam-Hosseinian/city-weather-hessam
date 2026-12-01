@@ -36,16 +36,16 @@
       <div id="message" role="status"></div>
 
       <!-- Search results -->
-      <section id="search-results" hidden>
-        <h2>انتخاب شهر</h2>
+      <section id="search-results" aria-labelledby="search-results-title" hidden>
+        <h2 id="search-results-title" tabindex="-1">انتخاب شهر</h2>
         <ul id="city-list"></ul>
       </section>
 
       <!-- Current weather -->
-      <section id="current-weather" class="weather-card" hidden>
+      <section id="current-weather" class="weather-card" aria-labelledby="city-name" hidden>
         <div class="weather-header">
           <div class="weather-summary">
-            <h2 id="city-name"></h2>
+            <h2 id="city-name" tabindex="-1"></h2>
             <div class="temperature">
               <div class="temperature-reading">
                 <span id="current-temperature"></span>
@@ -54,7 +54,7 @@
               <p id="weather-description"></p>
             </div>
           </div>
-          <span id="weather-icon"></span>
+          <span id="weather-icon" aria-hidden="true"></span>
         </div>
 
         <div class="weather-details">
@@ -90,7 +90,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="footer" dir="ltr">
+    <footer class="footer" lang="en" dir="ltr">
       <p>
         Made with ❤️ by
         <a
