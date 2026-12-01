@@ -480,15 +480,21 @@ function isCacheValid(entry) {
 // Cache status element.
 const cacheStatus = document.getElementById("cache-status");
 
-// Display information about the source of weather data.
+// Display fresh, cached, or stale weather data status.
 function renderCacheStatus(result) {
   if (result.source === "cache") {
     const age = getCacheAge(result.timestamp);
 
     cacheStatus.textContent = `داده از حافظه موقت، دریافت‌شده ${age} دقیقه پیش`;
+  } else if (result.source === "stale") {
+    const age = getCacheAge(result.timestamp);
+
+    cacheStatus.textContent = `⚠️ داده قدیمی، دریافت‌شده ${age} دقیقه پیش؛ سرویس هواشناسی در دسترس نیست.`;
   } else {
     cacheStatus.textContent = "";
   }
+
+  cacheStatus.classList.toggle("stale", result.source === "stale");
 }
 
 // Retrieve weather data with a stale cache fallback.
