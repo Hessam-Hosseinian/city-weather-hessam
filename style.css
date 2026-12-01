@@ -34,3 +34,7 @@ button,
 input {
   font: inherit;
 }
+/* Keep hidden sections invisible */
+[hidden] {
+  display: none !important;
+}
