@@ -58,7 +58,32 @@ async function searchCities(city) {
 
   const data = await fetchJSON(url);
 
-  return data.results ?? [];
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    throw new Error("Invalid geocoding response structure.");
+  }
+
+  const { results = [] } = data;
+
+  if (!Array.isArray(results)) {
+    throw new Error("Invalid geocoding results.");
+  }
+
+  // Skip unusable entries while keeping cities with valid names and coordinates.
+  const cities = results.filter(
+    (result) =>
+      typeof result?.name === "string" &&
+      result.name.trim() !== "" &&
+      Number.isFinite(result.latitude) &&
+      Math.abs(result.latitude) <= 90 &&
+      Number.isFinite(result.longitude) &&
+      Math.abs(result.longitude) <= 180,
+  );
+
+  if (results.length > 0 && cities.length === 0) {
+    throw new Error("Geocoding results contain no usable cities.");
+  }
+
+  return cities;
 }
 
 searchForm.addEventListener("submit", handleSearchSubmit);
