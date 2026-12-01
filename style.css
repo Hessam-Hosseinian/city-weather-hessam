@@ -1544,6 +1544,83 @@ a:focus-visible {
   }
 }
 
+/* Make more room for the forecast on short laptop displays. */
+@media (width >= 1000px) and (height <= 780px) {
+  /* Reduce the outside spacing only while weather data is shown. */
+  .container:has(#current-weather:not([hidden])) {
+    padding-block: var(--space-3);
+  }
+
+  /* Keep the title and search row compact without shrinking the controls. */
+  .container:has(#current-weather:not([hidden])) .welcome-content {
+    gap: var(--space-4);
+    margin-block-end: var(--space-3);
+  }
+
+  /* Give the title enough emphasis in the compact weather view. */
+  .container:has(#current-weather:not([hidden])) .header h1 {
+    font-size: 1.75rem;
+  }
+
+  /* Keep the subtitle close to the title in the short header. */
+  .container:has(#current-weather:not([hidden])) .header p {
+    margin-block-start: var(--space-1);
+  }
+
+  /* Bring the forecast closer to the current reading. */
+  .weather-card {
+    padding: var(--space-4);
+    margin-block-end: var(--space-4);
+  }
+
+  /* Tighten both sides of the divider between the summary and metrics. */
+  .weather-header {
+    margin-block-end: var(--space-2);
+  }
+
+  /* Keep the small gap above the metric tiles consistent with the header. */
+  .weather-details {
+    padding-block-start: var(--space-2);
+  }
+
+  /* Scale both dominant elements consistently in the compact summary. */
+  #current-temperature,
+  #weather-icon {
+    font-size: 2.875rem;
+  }
+
+  /* Keep metric labels and values readable in a shallower row. */
+  .detail {
+    padding-block: var(--space-1);
+  }
+
+  /* Bring the status badge closer to the metrics. */
+  #cache-status {
+    margin-block-start: var(--space-2);
+  }
+
+  /* Tighten the space above the seven forecast days. */
+  #forecast-section h2 {
+    margin-block-end: var(--space-3);
+  }
+
+  /* Preserve all weather values while trimming card padding. */
+  .forecast-card {
+    gap: 3px;
+    padding-block: var(--space-2);
+  }
+
+  /* Keep each symbol proportional to the compact card. */
+  .forecast-icon {
+    font-size: 1.75rem;
+  }
+
+  /* Keep the personal footer visible with a smaller inset. */
+  body:has(#current-weather:not([hidden])) .footer {
+    padding-block: 10px;
+  }
+}
+
 /* Respect the operating system preference for reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   /* Remove decorative transitions without hiding state changes. */
