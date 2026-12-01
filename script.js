@@ -29,3 +29,10 @@ function showMessage(text, isError = false) {
 function clearMessage() {
   showMessage("");
 }
+
+// Update the search button during API requests.
+function setSearchLoading(isLoading) {
+  searchButton.disabled = isLoading;
+
+  searchButton.textContent = isLoading ? "در حال جستجو..." : "جستجو";
+}
