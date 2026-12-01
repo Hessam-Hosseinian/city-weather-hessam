@@ -211,3 +211,12 @@ button:focus-visible {
   font-size: 13px;
   color: var(--muted);
 }
+
+/* Current weather card */
+.weather-card {
+  background: #eaf3fa;
+  color: #173c60;
+  padding: 32px;
+  border-radius: 24px;
+  margin-bottom: 32px;
+}
