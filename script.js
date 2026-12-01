@@ -225,6 +225,9 @@ const feelsLike = document.getElementById("feels-like");
 const humidity = document.getElementById("humidity");
 const windSpeed = document.getElementById("wind-speed");
 
+// Number of days requested and required in a forecast.
+const FORECAST_DAYS = 7;
+
 // Build the forecast API URL for the selected coordinates.
 function buildForecastURL(latitude, longitude) {
   const params = new URLSearchParams({
@@ -245,7 +248,7 @@ function buildForecastURL(latitude, longitude) {
       "precipitation_probability_max",
     ].join(","),
     timezone: "auto",
-    forecast_days: "7",
+    forecast_days: String(FORECAST_DAYS),
   });
 
   return `${FORECAST_API}?${params.toString()}`;
@@ -420,6 +423,51 @@ function getCacheKey(city) {
   return `${CACHE_PREFIX}${city.latitude}:${city.longitude}`;
 }
 
+// Check the forecast structure without requiring every measurement to be available.
+function isForecastDataValid(data) {
+  const current = data?.current;
+  const daily = data?.daily;
+
+  if (!current || typeof current !== "object" || Array.isArray(current)) {
+    return false;
+  }
+
+  const dates = daily?.time;
+
+  if (!Array.isArray(dates) || dates.length !== FORECAST_DAYS) {
+    return false;
+  }
+
+  // Require real calendar dates in ascending order for the forecast labels.
+  const hasValidDates = dates.every((date, index) => {
+    if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      return false;
+    }
+
+    const parsedDate = new Date(date);
+
+    return (
+      Number.isFinite(parsedDate.getTime()) &&
+      parsedDate.toISOString().slice(0, 10) === date &&
+      (index === 0 || date > dates[index - 1])
+    );
+  });
+
+  const dailyMeasurements = [
+    daily.weather_code,
+    daily.temperature_2m_max,
+    daily.temperature_2m_min,
+    daily.precipitation_probability_max,
+  ];
+
+  return (
+    hasValidDates &&
+    dailyMeasurements.every(
+      (values) => Array.isArray(values) && values.length === FORECAST_DAYS,
+    )
+  );
+}
+
 // Store weather data along with its retrieval timestamp.
 function saveWeatherCache(city, data) {
   if (USE_MOCK_DATA) {
@@ -453,11 +501,7 @@ function getWeatherCache(city) {
 
     const entry = JSON.parse(stored);
 
-    if (
-      !Number.isFinite(entry?.timestamp) ||
-      !entry?.data?.current ||
-      !entry?.data?.daily
-    ) {
+    if (!Number.isFinite(entry?.timestamp) || !isForecastDataValid(entry.data)) {
       return null;
     }
 
@@ -519,6 +563,10 @@ async function getWeatherWithCache(city) {
 
   try {
     const data = await fetchWeather(city);
+
+    if (!isForecastDataValid(data)) {
+      throw new Error("Invalid forecast response structure.");
+    }
 
     saveWeatherCache(city, data);
 
