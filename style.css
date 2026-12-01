@@ -297,9 +297,11 @@ button:focus-visible {
   opacity: 0.8;
 }
 
-/* Weather metric value */
+/* Keep metric numbers and units left-to-right while aligning with their labels. */
 .detail strong {
   font-size: 20px;
+  direction: ltr;
+  text-align: end;
 }
 
 /* Weather metric appearance at night */
