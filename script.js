@@ -185,3 +185,13 @@ async function handleSearchSubmit(event) {
     setSearchLoading(false);
   }
 }
+
+// Current weather card elements.
+const weatherCard = document.getElementById("current-weather");
+const cityName = document.getElementById("city-name");
+const weatherIcon = document.getElementById("weather-icon");
+const currentTemperature = document.getElementById("current-temperature");
+const weatherDescription = document.getElementById("weather-description");
+const feelsLike = document.getElementById("feels-like");
+const humidity = document.getElementById("humidity");
+const windSpeed = document.getElementById("wind-speed");
