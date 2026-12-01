@@ -87,3 +87,18 @@ async function handleSearchSubmit(event) {
 }
 
 searchForm.addEventListener("submit", handleSearchSubmit);
+
+// Currently selected city.
+let selectedCity = null;
+
+// Store the selected city and hide search results.
+function selectCity(city) {
+  selectedCity = city;
+
+  searchResults.hidden = true;
+  cityList.replaceChildren();
+
+  clearMessage();
+
+  showMessage(`${city.name} انتخاب شد.`);
+}
