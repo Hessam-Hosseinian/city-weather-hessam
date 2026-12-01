@@ -599,3 +599,16 @@ function updateUnitToggle() {
 }
 
 updateUnitToggle();
+
+// Switch temperature units and re-render existing weather data.
+function toggleTemperatureUnit() {
+  temperatureUnit = temperatureUnit === "C" ? "F" : "C";
+
+  saveTemperatureUnit();
+  updateUnitToggle();
+
+  if (selectedCity && currentWeatherData) {
+    renderCurrentWeather(selectedCity, currentWeatherData);
+    renderForecast(currentWeatherData);
+  }
+}
