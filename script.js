@@ -402,3 +402,8 @@ const CACHE_DURATION = 30 * 60 * 1000;
 
 // Prefix used for weather cache keys.
 const CACHE_PREFIX = "weather:";
+
+// Generate a unique weather cache key from city coordinates.
+function getCacheKey(city) {
+  return `${CACHE_PREFIX}${city.latitude}:${city.longitude}`;
+}
