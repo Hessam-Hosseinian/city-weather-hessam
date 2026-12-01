@@ -491,7 +491,7 @@ function renderCacheStatus(result) {
   }
 }
 
-// Retrieve fresh weather data from cache or the API.
+// Retrieve weather data with a stale cache fallback.
 async function getWeatherWithCache(city) {
   const cached = getWeatherCache(city);
 
@@ -503,12 +503,24 @@ async function getWeatherWithCache(city) {
     };
   }
 
-  const data = await fetchWeather(city);
+  try {
+    const data = await fetchWeather(city);
 
-  saveWeatherCache(city, data);
+    saveWeatherCache(city, data);
 
-  return {
-    data: data,
-    source: USE_MOCK_DATA ? "mock" : "network",
-  };
+    return {
+      data: data,
+      source: USE_MOCK_DATA ? "mock" : "network",
+    };
+  } catch (error) {
+    if (cached && cached.timestamp <= Date.now()) {
+      return {
+        data: cached.data,
+        timestamp: cached.timestamp,
+        source: "stale",
+      };
+    }
+
+    throw error;
+  }
 }
