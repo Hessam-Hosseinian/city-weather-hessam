@@ -680,3 +680,26 @@ function addRecentCity(city) {
 
   saveRecentCities();
 }
+
+// Create a shortcut button for a recently viewed city.
+function createRecentCityButton(city) {
+  const button = createElement("button", "recent-city", city.name);
+
+  button.type = "button";
+
+  button.title = [city.name, city.admin1, city.country]
+    .filter(Boolean)
+    .join("، ");
+
+  button.disabled = searchButton.disabled;
+
+  button.addEventListener("click", async () => {
+    if (searchButton.disabled) {
+      return;
+    }
+
+    await selectCity(city);
+  });
+
+  return button;
+}
