@@ -396,3 +396,9 @@ function renderForecast(data) {
 
   forecastSection.hidden = false;
 }
+
+// Weather cache validity duration in milliseconds.
+const CACHE_DURATION = 30 * 60 * 1000;
+
+// Prefix used for weather cache keys.
+const CACHE_PREFIX = "weather:";
