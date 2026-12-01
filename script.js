@@ -254,3 +254,8 @@ function getWeatherCondition(code) {
     }
   );
 }
+
+// Format a temperature value in Celsius.
+function formatTemperature(value) {
+  return `${value.toFixed(1)}°C`;
+}
