@@ -273,3 +273,36 @@ button:focus-visible {
   font-size: 18px;
   font-weight: 500;
 }
+
+/* Additional weather information layout */
+.weather-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Individual weather metric card */
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+}
+
+/* Weather metric label */
+.detail span {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+/* Weather metric value */
+.detail strong {
+  font-size: 20px;
+}
+
+/* Weather metric appearance at night */
+.night .detail {
+  background: rgba(255, 255, 255, 0.08);
+}
