@@ -44,12 +44,14 @@
       <!-- Current weather -->
       <section id="current-weather" class="weather-card" hidden>
         <div class="weather-header">
-          <h2 id="city-name"></h2>
+          <div class="weather-summary">
+            <h2 id="city-name"></h2>
+            <div class="temperature">
+              <span id="current-temperature"></span>
+              <p id="weather-description"></p>
+            </div>
+          </div>
           <span id="weather-icon"></span>
-        </div>
-        <div class="temperature">
-          <span id="current-temperature"></span>
-          <p id="weather-description"></p>
         </div>
 
         <div class="weather-details">

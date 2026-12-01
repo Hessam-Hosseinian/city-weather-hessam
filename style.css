@@ -272,12 +272,19 @@ button:focus-visible {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-4);
+  margin-block-end: var(--space-5);
+}
+
+/* Let long city names wrap within the summary column. */
+.weather-summary {
+  min-inline-size: 0;
 }
 
 /* Selected city name */
 #city-name {
-  font-size: 24px;
+  font-size: 1.375rem;
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
@@ -289,22 +296,24 @@ button:focus-visible {
 
 /* Main temperature section */
 .temperature {
-  margin: 20px 0 28px;
+  margin-block-start: var(--space-2);
 }
 
 /* Current temperature value */
 #current-temperature {
   display: inline-block;
-  font-size: 72px;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
   font-weight: 800;
-  line-height: 1.4;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
   direction: ltr;
 }
 
 /* Weather condition description */
 #weather-description {
-  font-size: 18px;
-  font-weight: 500;
+  margin-block-start: var(--space-2);
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 /* Additional weather information layout */
