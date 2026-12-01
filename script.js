@@ -658,3 +658,12 @@ function loadRecentCities() {
 
 // Recently viewed cities.
 let recentCities = loadRecentCities();
+
+// Persist recently viewed cities in localStorage.
+function saveRecentCities() {
+  try {
+    localStorage.setItem(RECENT_CITIES_KEY, JSON.stringify(recentCities));
+  } catch (error) {
+    console.warn("Unable to save recent cities.", error);
+  }
+}
