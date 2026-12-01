@@ -506,3 +506,41 @@ button:focus-visible {
   color: var(--muted);
   border-color: var(--border);
 }
+/* Compact forecast layout for medium-sized screens */
+@media (600px <= width < 900px) {
+  .forecast-grid {
+    gap: 6px;
+  }
+
+  .forecast-card {
+    padding: 14px 4px;
+  }
+
+  .forecast-day {
+    font-size: 12px;
+  }
+
+  .forecast-icon {
+    font-size: 26px;
+  }
+
+  .forecast-max {
+    font-size: 14px;
+  }
+
+  .forecast-min {
+    font-size: 12px;
+  }
+
+  .forecast-rain {
+    font-size: 11px;
+  }
+}
+
+/* Prevent long forecast values from overflowing cards */
+.forecast-max,
+.forecast-min,
+.forecast-rain {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
