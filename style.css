@@ -290,8 +290,13 @@ button:focus-visible {
 
 /* Current weather condition icon */
 #weather-icon {
-  font-size: 64px;
-  line-height: 1.2;
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 1.55em;
+  block-size: 1.55em;
+  line-height: 1;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
 }
 
 /* Main temperature section */
@@ -425,7 +430,11 @@ button:focus-visible {
 
 /* Forecast weather condition icon */
 .forecast-icon {
-  font-size: 36px;
+  display: inline-grid;
+  place-items: center;
+  block-size: 1.25em;
+  line-height: 1;
+  font-size: 2rem;
 }
 
 /* Maximum daily temperature */
