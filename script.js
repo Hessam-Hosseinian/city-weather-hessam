@@ -120,6 +120,10 @@ async function selectCity(city) {
 
     clearMessage();
   } catch (error) {
+    weatherCard.hidden = true;
+    forecastSection.hidden = true;
+    currentWeatherData = null;
+
     showMessage("خطا در دریافت اطلاعات هواشناسی.", true);
 
     console.error(error);
