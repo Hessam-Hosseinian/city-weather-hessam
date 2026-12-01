@@ -557,3 +557,15 @@ let temperatureUnit = loadTemperatureUnit();
 function celsiusToFahrenheit(value) {
   return (value * 9) / 5 + 32;
 }
+
+// Format a Celsius value using the selected temperature unit.
+function formatTemperature(value) {
+  if (!Number.isFinite(value)) {
+    return "—";
+  }
+
+  const temperature =
+    temperatureUnit === "F" ? celsiusToFahrenheit(value) : value;
+
+  return `${temperature.toFixed(1)}°${temperatureUnit}`;
+}
