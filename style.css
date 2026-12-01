@@ -161,3 +161,22 @@ button:focus-visible {
   background: #fef2f2;
   color: #b91c1c;
 }
+
+/* City search results section */
+#search-results {
+  margin-bottom: 24px;
+}
+
+/* Search results heading */
+#search-results h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+/* City results list layout */
+#city-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
