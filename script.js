@@ -259,3 +259,23 @@ function getWeatherCondition(code) {
 function formatTemperature(value) {
   return `${value.toFixed(1)}°C`;
 }
+
+// Render current weather information for the selected city.
+function renderCurrentWeather(city, data) {
+  const current = data.current;
+  const condition = getWeatherCondition(current.weather_code);
+
+  cityName.textContent = [city.name, city.country].filter(Boolean).join("، ");
+
+  currentTemperature.textContent = formatTemperature(current.temperature_2m);
+
+  feelsLike.textContent = formatTemperature(current.apparent_temperature);
+
+  humidity.textContent = `${current.relative_humidity_2m}%`;
+  windSpeed.textContent = `${current.wind_speed_10m} km/h`;
+
+  weatherDescription.textContent = condition.description;
+  weatherIcon.textContent = condition.icon;
+
+  weatherCard.hidden = false;
+}
