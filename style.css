@@ -116,3 +116,13 @@ button:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
+
+/* Smooth search input transitions */
+#city-input {
+  transition: border-color 0.2s;
+}
+
+/* Smooth search button transitions */
+#search-button {
+  transition: background-color 0.2s;
+}
