@@ -1342,6 +1342,58 @@ a:focus-visible {
   }
 }
 
+/* Use a single header row when the current city has weather on a wide screen. */
+@media (width >= 1000px) {
+  /* Put the title and search side by side once weather is visible. */
+  .container:has(#current-weather:not([hidden])) .welcome-content {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--space-5);
+    align-items: start;
+    margin-block-end: var(--space-5);
+  }
+
+  /* Let the grid set the spacing around the compact title and search. */
+  .container:has(#current-weather:not([hidden])) :is(.header, .search-section) {
+    margin-block-end: 0;
+  }
+}
+
+/* Keep the forecast in view on shorter desktop screens. */
+@media (width >= 1000px) and (height <= 950px) {
+  /* Use less space around the desktop results without changing the mobile layout. */
+  .container:has(#current-weather:not([hidden])) {
+    padding-block: var(--space-5);
+  }
+
+  /* Tighten the search row and current weather card around their content. */
+  .container:has(#current-weather:not([hidden])) .welcome-content {
+    margin-block-end: var(--space-4);
+  }
+
+  /* Reduce the card inset and gap above the forecast. */
+  .weather-card {
+    padding: var(--space-5);
+    margin-block-end: var(--space-5);
+  }
+
+  /* Keep the summary closer to the metrics on short screens. */
+  .weather-header {
+    margin-block-end: var(--space-3);
+  }
+
+  /* Keep the current reading prominent at a smaller scale. */
+  #current-temperature {
+    font-size: 3.5rem;
+  }
+
+  /* Reduce the space between the day, temperatures, and precipitation. */
+  .forecast-card {
+    gap: var(--space-1);
+    padding-block: var(--space-3);
+  }
+}
+
 /* Respect the operating system preference for reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   /* Remove decorative transitions without hiding state changes. */
