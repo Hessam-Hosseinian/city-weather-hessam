@@ -612,3 +612,6 @@ function toggleTemperatureUnit() {
     renderForecast(currentWeatherData);
   }
 }
+
+// Handle temperature unit toggle clicks.
+unitToggle.addEventListener("click", toggleTemperatureUnit);
