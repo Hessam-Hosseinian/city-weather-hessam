@@ -45,3 +45,19 @@ input {
   margin: 0 auto;
   padding: 48px 0;
 }
+/* Page header */
+.header {
+  margin-bottom: 32px;
+}
+
+/* Main page title */
+.header h1 {
+  font-size: 32px;
+  font-weight: 800;
+}
+
+/* Page subtitle */
+.header p {
+  color: var(--muted);
+  font-size: 14px;
+}
