@@ -244,3 +244,13 @@ const WEATHER_CODES = [
   { codes: [85, 86], description: "رگبار برف", icon: "🌨️" },
   { codes: [95, 96, 99], description: "رعد و برق", icon: "⛈️" },
 ];
+
+// Find the description and icon for a WMO weather code.
+function getWeatherCondition(code) {
+  return (
+    WEATHER_CODES.find((condition) => condition.codes.includes(code)) ?? {
+      description: "نامشخص",
+      icon: "❔",
+    }
+  );
+}
