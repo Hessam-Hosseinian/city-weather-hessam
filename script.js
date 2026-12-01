@@ -285,24 +285,23 @@ async function fetchWeather(city) {
 
 // WMO weather condition groups.
 const WEATHER_CODES = [
-  { codes: [0], description: "صاف", icon: "☀️", scene: "clear" },
-  { codes: [1, 2], description: "کمی ابری", icon: "⛅", scene: "partly-cloudy" },
-  { codes: [3], description: "ابری", icon: "☁️", scene: "cloudy" },
-  { codes: [45, 48], description: "مه", icon: "🌫️", scene: "fog" },
-  { codes: [51, 53, 55, 56, 57], description: "نم‌نم باران", icon: "🌦️", scene: "drizzle" },
-  { codes: [61, 63, 65, 66, 67], description: "باران", icon: "🌧️", scene: "rain" },
-  { codes: [71, 73, 75, 77], description: "برف", icon: "❄️", scene: "snow" },
-  { codes: [80, 81, 82], description: "رگبار باران", icon: "🌧️", scene: "showers" },
-  { codes: [85, 86], description: "رگبار برف", icon: "🌨️", scene: "snow-showers" },
-  { codes: [95, 96, 99], description: "رعد و برق", icon: "⛈️", scene: "thunder" },
+  { codes: [0], description: "صاف", scene: "clear" },
+  { codes: [1, 2], description: "کمی ابری", scene: "partly-cloudy" },
+  { codes: [3], description: "ابری", scene: "cloudy" },
+  { codes: [45, 48], description: "مه", scene: "fog" },
+  { codes: [51, 53, 55, 56, 57], description: "نم‌نم باران", scene: "drizzle" },
+  { codes: [61, 63, 65, 66, 67], description: "باران", scene: "rain" },
+  { codes: [71, 73, 75, 77], description: "برف", scene: "snow" },
+  { codes: [80, 81, 82], description: "رگبار باران", scene: "showers" },
+  { codes: [85, 86], description: "رگبار برف", scene: "snow-showers" },
+  { codes: [95, 96, 99], description: "رعد و برق", scene: "thunder" },
 ];
 
-// Find the description, icon, and scene for a WMO weather code.
+// Find the shared description and visual scene for a WMO weather code.
 function getWeatherCondition(code) {
   return (
     WEATHER_CODES.find((condition) => condition.codes.includes(code)) ?? {
       description: "نامشخص",
-      icon: "❔",
       scene: "neutral",
     }
   );
@@ -324,7 +323,11 @@ function renderCurrentWeather(city, data) {
   windSpeed.textContent = formatMeasurement(current.wind_speed_10m, " km/h");
 
   weatherDescription.textContent = condition.description;
-  weatherIcon.textContent = condition.scene === "clear" && current.is_day === 0 ? "🌙" : condition.icon;
+  const symbol = condition.scene === "clear" && current.is_day === 0 ? "moon" : condition.scene;
+
+  if (weatherIcon.firstElementChild?.dataset.symbol !== symbol) {
+    weatherIcon.replaceChildren(createWeatherSymbol(symbol));
+  }
   applyWeatherTheme(current.is_day, condition.scene);
   weatherCard.hidden = false;
 }
@@ -379,6 +382,20 @@ function createElement(tag, className, text) {
   return element;
 }
 
+// Assemble a decorative symbol from the same shapes used across weather views.
+function createWeatherSymbol(symbol) {
+  const illustration = createElement("span", `weather-symbol weather-symbol--${symbol}`, "");
+  illustration.dataset.symbol = symbol;
+  illustration.setAttribute("aria-hidden", "true");
+  illustration.append(
+    createElement("span", "weather-symbol__sky", ""),
+    createElement("span", "weather-symbol__cloud", ""),
+    createElement("span", "weather-symbol__marks", ""),
+  );
+
+  return illustration;
+}
+
 // Create a forecast card for a single day.
 function createForecastCard(day, index) {
   const card = document.createElement("article");
@@ -392,7 +409,8 @@ function createForecastCard(day, index) {
     index === 0 ? "امروز" : getWeekdayName(day.date),
   );
 
-  const icon = createElement("span", "forecast-icon", condition.icon);
+  const icon = createElement("span", "forecast-icon", "");
+  icon.append(createWeatherSymbol(condition.scene));
 
   icon.setAttribute("role", "img");
   icon.setAttribute("aria-label", condition.description);

@@ -908,6 +908,148 @@ a:focus-visible {
   }
 }
 
+/* Use one shape set for the current weather and its seven-day forecast. */
+.weather-symbol {
+  --symbol-sun: #f3c775;
+  --symbol-sun-edge: #a56c18;
+  --symbol-cloud: #d7e8f4;
+  --symbol-cloud-edge: #567d9c;
+  --symbol-mark: #396e9b;
+  position: relative;
+  display: block;
+  inline-size: 1.1em;
+  block-size: 1.1em;
+  direction: ltr;
+}
+
+/* Keep cool shapes visible inside the darker current-weather halo. */
+.night .weather-symbol {
+  --symbol-cloud: #d9e8f6;
+  --symbol-cloud-edge: #789cb8;
+  --symbol-mark: #a5cee9;
+}
+
+/* Position each shape relative to the symbol instead of its font. */
+.weather-symbol > span {
+  position: absolute;
+  display: none;
+}
+
+/* Draw the sunny disk and its warm outline. */
+.weather-symbol--clear .weather-symbol__sky,
+.weather-symbol--partly-cloudy .weather-symbol__sky {
+  display: block;
+  inset: 20%;
+  border: max(1px, 0.025em) solid var(--symbol-sun-edge);
+  border-radius: 50%;
+  background: var(--symbol-sun);
+}
+
+/* Scale the sun down so it peeks over the clouds. */
+.weather-symbol--partly-cloudy .weather-symbol__sky {
+  inset: 9% 51% 47% 5%;
+}
+
+/* Use a cutout crescent for a clear night. */
+.weather-symbol--moon .weather-symbol__sky {
+  display: block;
+  inset: 16%;
+  border-radius: 50%;
+  box-shadow: inset 0.18em -0.07em 0 #eaf3ff;
+  rotate: -20deg;
+}
+
+/* Build all overcast conditions around the same rounded cloud. */
+.weather-symbol:not(.weather-symbol--clear, .weather-symbol--moon, .weather-symbol--neutral) .weather-symbol__cloud {
+  display: block;
+  inset: 40% 10% 27%;
+  border-radius: 999px;
+  background: var(--symbol-cloud);
+  box-shadow: 0 0.045em 0 var(--symbol-cloud-edge);
+}
+
+/* Form two cloud lobes that blend into the base. */
+.weather-symbol__cloud::before,
+.weather-symbol__cloud::after {
+  position: absolute;
+  inset: auto auto 30% 15%;
+  inline-size: 48%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: inherit;
+  content: "";
+}
+
+/* Place the smaller cloud lobe on the opposite side. */
+.weather-symbol__cloud::after {
+  inset-inline-start: 49%;
+  inline-size: 39%;
+}
+
+/* Leave space to see the sun on a partly cloudy day. */
+.weather-symbol--partly-cloudy .weather-symbol__cloud {
+  inset-inline-start: 23%;
+}
+
+/* Place the precipitation or fog marks directly under the cloud. */
+.weather-symbol:not(.weather-symbol--clear, .weather-symbol--moon, .weather-symbol--neutral, .weather-symbol--partly-cloudy, .weather-symbol--cloudy) .weather-symbol__marks {
+  display: block;
+  inset: 68% 24% 4%;
+  color: var(--symbol-mark);
+}
+
+/* Give fog evenly spaced horizontal lines. */
+.weather-symbol--fog .weather-symbol__marks {
+  inset-block-start: 72%;
+  background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 3px);
+  opacity: 0.82;
+}
+
+/* Repeat slanted drops across the different strengths of rain. */
+:is(.weather-symbol--drizzle, .weather-symbol--rain, .weather-symbol--showers) .weather-symbol__marks {
+  background: linear-gradient(110deg, transparent 34%, currentColor 36% 54%, transparent 57%) 0 0 / 33.333% 100% repeat-x;
+}
+
+/* Use shorter drops for drizzle and denser drops for a shower. */
+.weather-symbol--drizzle .weather-symbol__marks {
+  inset-block-end: 14%;
+  opacity: 0.78;
+}
+.weather-symbol--showers .weather-symbol__marks {
+  inset-inline: 16%;
+  background-size: 25% 100%;
+}
+
+/* Draw three snow pellets with a stronger pattern for snow showers. */
+:is(.weather-symbol--snow, .weather-symbol--snow-showers) .weather-symbol__marks {
+  background:
+    radial-gradient(circle at 16% 32%, currentColor 0 0.048em, transparent 0.065em),
+    radial-gradient(circle at 50% 70%, currentColor 0 0.055em, transparent 0.072em),
+    radial-gradient(circle at 84% 32%, currentColor 0 0.048em, transparent 0.065em);
+}
+
+/* Spread snow shower pellets across a slightly wider field. */
+.weather-symbol--snow-showers .weather-symbol__marks {
+  inset-inline: 15%;
+}
+
+/* Give thunderstorms one warm bolt underneath the cool cloud. */
+.weather-symbol--thunder .weather-symbol__marks {
+  inset: 55% 37% 2%;
+  background: var(--symbol-sun);
+  clip-path: polygon(53% 0, 100% 0, 62% 40%, 90% 40%, 9% 100%, 37% 56%, 7% 56%);
+}
+
+/* Reserve a neutral mark for conditions outside the WMO table. */
+.weather-symbol--neutral::before {
+  display: grid;
+  place-items: center;
+  block-size: 100%;
+  color: var(--symbol-mark);
+  font-size: 0.8em;
+  content: "؟";
+}
+
 /* Main temperature section */
 .temperature {
   margin-block-start: var(--space-2);
