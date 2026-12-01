@@ -47,3 +47,14 @@ async function fetchJSON(url) {
 
   return await response.json();
 }
+
+// Build the geocoding API URL with search parameters.
+function buildSearchURL(city) {
+  const params = new URLSearchParams({
+    name: city,
+    count: "5",
+    language: "fa",
+  });
+
+  return `${GEOCODING_API}?${params.toString()}`;
+}
