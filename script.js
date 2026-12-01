@@ -534,3 +534,21 @@ async function getWeatherWithCache(city) {
 // Temperature unit preference configuration.
 const TEMPERATURE_UNIT_KEY = "temperature-unit";
 const DEFAULT_TEMPERATURE_UNIT = "C";
+
+// Restore the user's saved temperature unit preference.
+function loadTemperatureUnit() {
+  try {
+    const unit = localStorage.getItem(TEMPERATURE_UNIT_KEY);
+
+    if (unit === "C" || unit === "F") {
+      return unit;
+    }
+  } catch (error) {
+    console.warn("Unable to load temperature unit.", error);
+  }
+
+  return DEFAULT_TEMPERATURE_UNIT;
+}
+
+// Currently selected temperature unit.
+let temperatureUnit = loadTemperatureUnit();
