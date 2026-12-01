@@ -425,19 +425,25 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  min-width: 0;
-  padding: 20px 8px;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  padding: var(--space-4) var(--space-2);
   text-align: center;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
 
+/* Give the first day a subtle anchor without changing the grid. */
+.forecast-card:first-child {
+  border-color: var(--control-border);
+  background: var(--surface-tint);
+}
+
 /* Forecast weekday */
 .forecast-day {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 
@@ -452,7 +458,8 @@ button:focus-visible {
 
 /* Maximum daily temperature */
 .forecast-max {
-  font-size: 20px;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
   direction: ltr;
 }
@@ -460,6 +467,7 @@ button:focus-visible {
 /* Minimum daily temperature */
 .forecast-min {
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
   font-size: 14px;
   direction: ltr;
 }
@@ -467,8 +475,9 @@ button:focus-visible {
 /* Daily precipitation probability */
 .forecast-rain {
   width: 100%;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
+  margin-block-start: var(--space-1);
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--border);
   color: var(--primary);
   font-size: 13px;
 }
