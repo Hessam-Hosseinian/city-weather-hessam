@@ -311,6 +311,21 @@ function getWeatherCondition(code) {
   );
 }
 
+// Animate new readings only when the user changes the unit.
+function renderCurrentTemperatures(current, animate = false) {
+  for (const [element, value] of [
+    [currentTemperature, current.temperature_2m],
+    [feelsLike, current.apparent_temperature],
+  ]) {
+    const reading = formatTemperature(value);
+    if (animate && Number.isFinite(value)) {
+      element.replaceChildren(createElement("span", "unit-reading", reading));
+    } else {
+      element.textContent = reading;
+    }
+  }
+}
+
 // Render current weather information for the selected city.
 function renderCurrentWeather(city, data) {
   const current = data.current;
@@ -318,9 +333,7 @@ function renderCurrentWeather(city, data) {
 
   cityName.textContent = [city.name, city.country].filter(Boolean).join("، ");
 
-  currentTemperature.textContent = formatTemperature(current.temperature_2m);
-
-  feelsLike.textContent = formatTemperature(current.apparent_temperature);
+  renderCurrentTemperatures(current);
 
   humidity.textContent = formatMeasurement(current.relative_humidity_2m, "%");
 
@@ -486,14 +499,19 @@ function createForecastCard(day, today) {
 }
 
 // Render all seven daily forecast cards.
-function renderForecast(data, today) {
+function renderForecast(data, today, animate = false) {
   const days = parseDailyForecast(data.daily);
 
   forecastList.replaceChildren();
 
   // Append each day in chronological order.
-  for (const day of days) {
-    forecastList.appendChild(createForecastCard(day, today));
+  for (const [index, day] of days.entries()) {
+    const card = createForecastCard(day, today);
+    if (animate) {
+      card.classList.add("forecast-card--unit-change");
+      card.style.setProperty("--day-index", index);
+    }
+    forecastList.appendChild(card);
   }
 
   forecastSection.hidden = false;
@@ -759,8 +777,8 @@ function toggleTemperatureUnit() {
   updateUnitToggle();
 
   if (displayedWeather) {
-    renderCurrentWeather(selectedCity, displayedWeather.data);
-    renderForecast(displayedWeather.data, displayedCityDate);
+    renderCurrentTemperatures(displayedWeather.data.current, true);
+    renderForecast(displayedWeather.data, displayedCityDate, true);
   }
 }
 

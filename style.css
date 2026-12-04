@@ -1169,7 +1169,7 @@ a:focus-visible {
 }
 
 /* Weather metric label */
-.detail span {
+.detail > span {
   font-size: 13px;
   font-weight: 500;
 }
@@ -1270,6 +1270,32 @@ a:focus-visible {
 /* Give the unit control feedback in both weather themes. */
 #unit-toggle:hover {
   border-color: currentColor;
+}
+
+/* Tilt the new reading into place, then lift each forecast card in date order. */
+@media (prefers-reduced-motion: no-preference) {
+  .unit-reading {
+    display: inline-block;
+    animation: unit-reading-enter 300ms ease-out;
+  }
+
+  /* The days follow the grid's RTL reading order and stack in date order on mobile. */
+  .forecast-card--unit-change {
+    animation: unit-card-lift 300ms ease-out calc(var(--day-index) * 24ms) backwards;
+  }
+}
+
+/* Keep the converted value readable throughout the turn. */
+@keyframes unit-reading-enter {
+  from { opacity: .58; transform: perspective(12em) translateY(.12em) rotateX(-32deg); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Use transform so the wave leaves the surrounding layout in place. */
+@keyframes unit-card-lift {
+  0% { opacity: .82; transform: none; }
+  40% { opacity: 1; transform: translateY(-4px); }
+  100% { opacity: 1; transform: none; }
 }
 
 /* Cached weather data status */
