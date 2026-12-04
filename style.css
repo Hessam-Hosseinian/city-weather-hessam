@@ -1168,14 +1168,28 @@ a:focus-visible {
   background: var(--weather-detail);
 }
 
-/* Weather metric label */
-.detail > span {
+/* Pair each RTL label with its weather symbol. */
+.detail-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
   font-size: 13px;
   font-weight: 500;
 }
 
+/* Inherit the label contrast in day and night themes. */
+.detail-label svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* Keep metric numbers and units left-to-right while aligning with their labels. */
 .detail strong {
+  margin-block-start: auto;
   font-size: 20px;
   direction: ltr;
   text-align: end;

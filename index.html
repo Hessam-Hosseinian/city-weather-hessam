@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>هوای شهر من</title>
-    <link rel="stylesheet" href="style.css?v=unit-roll" />
+    <link rel="stylesheet" href="style.css?v=metric-icons" />
     <script src="script.js?v=unit-roll" defer></script>
   </head>
 
@@ -92,17 +92,35 @@
 
         <div class="weather-details">
           <div class="detail">
-            <span>دمای احساسی</span>
+            <span class="detail-label">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                <path d="M9 14.5V5a3 3 0 0 1 6 0v9.5a5 5 0 1 1-6 0Z" />
+                <path d="M12 9v9m6-12h2m-2 4h1" />
+                <circle cx="12" cy="18.5" r="1.5" fill="currentColor" />
+              </svg>
+              دمای احساسی
+            </span>
             <strong id="feels-like"></strong>
           </div>
 
           <div class="detail">
-            <span>رطوبت</span>
+            <span class="detail-label">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                <path d="M12 2.5c-1.6 2.8-7 8.6-7 12.2a7 7 0 0 0 14 0c0-3.6-5.4-9.4-7-12.2Z" />
+                <path d="M8.5 15a3.5 3.5 0 0 0 3.5 3.5" />
+              </svg>
+              رطوبت
+            </span>
             <strong id="humidity"></strong>
           </div>
 
           <div class="detail">
-            <span>سرعت باد</span>
+            <span class="detail-label">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                <path d="M3 8h9a3 3 0 1 0-3-3M2 12h16a3 3 0 1 0-3-3M5 16h9a3 3 0 1 1-3 3" />
+              </svg>
+              سرعت باد
+            </span>
             <strong id="wind-speed"></strong>
           </div>
         </div>
