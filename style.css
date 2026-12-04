@@ -1272,30 +1272,61 @@ a:focus-visible {
   border-color: currentColor;
 }
 
-/* Tilt the new reading into place, then lift each forecast card in date order. */
+/* Roll from the old unit into the new one within a single line of text. */
 @media (prefers-reduced-motion: no-preference) {
+  .unit-roll {
+    --roll-from: 105%;
+    display: inline-grid;
+    overflow: clip;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+
+  /* Reverse the roll when returning to Celsius. */
+  body:has(#unit-toggle[aria-checked="false"]) .unit-roll {
+    --roll-from: -105%;
+  }
+
+  /* The outgoing number is decorative. Only the new reading is announced. */
+  .unit-roll::before {
+    content: attr(data-previous) / "";
+    grid-area: 1 / 1;
+    opacity: 0;
+    animation: unit-reading-exit 520ms ease-in-out var(--roll-delay, 0ms) backwards;
+  }
+
+  /* Keep the incoming number clipped until its card starts moving. */
   .unit-reading {
-    display: inline-block;
-    animation: unit-reading-enter 300ms ease-out;
+    grid-area: 1 / 1;
+    animation: unit-reading-enter 520ms ease-in-out var(--roll-delay, 0ms) backwards;
   }
 
-  /* The days follow the grid's RTL reading order and stack in date order on mobile. */
+  /* Follow date order across the desktop row and down the mobile list. */
   .forecast-card--unit-change {
-    animation: unit-card-lift 300ms ease-out calc(var(--day-index) * 24ms) backwards;
+    --roll-delay: calc(var(--day-index) * 75ms);
+    animation: unit-card-lift 640ms ease-in-out var(--roll-delay);
   }
 }
 
-/* Keep the converted value readable throughout the turn. */
-@keyframes unit-reading-enter {
-  from { opacity: .58; transform: perspective(12em) translateY(.12em) rotateX(-32deg); }
-  to { opacity: 1; transform: none; }
+/* Move the previous number out through the opposite edge. */
+@keyframes unit-reading-exit {
+  from { transform: none; opacity: 1; }
+  to { transform: translateY(calc(-1 * var(--roll-from))); opacity: 0; }
 }
 
-/* Use transform so the wave leaves the surrounding layout in place. */
+/* Slide the new value into the same row. */
+@keyframes unit-reading-enter {
+  from { transform: translateY(var(--roll-from)); opacity: .4; }
+  to { transform: none; opacity: 1; }
+}
+
+/* Trace the moving card with a blue edge as its temperatures change. */
 @keyframes unit-card-lift {
-  0% { opacity: .82; transform: none; }
-  40% { opacity: 1; transform: translateY(-4px); }
-  100% { opacity: 1; transform: none; }
+  0%, 100% { transform: none; box-shadow: inset 0 0 0 0 transparent; }
+  45% {
+    transform: translateY(-7px);
+    box-shadow: inset 0 -3px 0 var(--primary), 0 5px 12px rgb(23 60 96 / 14%);
+  }
 }
 
 /* Cached weather data status */

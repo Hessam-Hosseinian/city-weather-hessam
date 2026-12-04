@@ -311,19 +311,23 @@ function getWeatherCondition(code) {
   );
 }
 
-// Animate new readings only when the user changes the unit.
-function renderCurrentTemperatures(current, animate = false) {
-  for (const [element, value] of [
-    [currentTemperature, current.temperature_2m],
-    [feelsLike, current.apparent_temperature],
-  ]) {
-    const reading = formatTemperature(value);
-    if (animate && Number.isFinite(value)) {
-      element.replaceChildren(createElement("span", "unit-reading", reading));
-    } else {
-      element.textContent = reading;
-    }
+// Keep the converted value as text and supply the previous value for the visual roll.
+function renderTemperature(element, value, previousUnit) {
+  const reading = formatTemperature(value);
+  if (!previousUnit || !Number.isFinite(value)) {
+    element.textContent = reading;
+    return;
   }
+  const roll = createElement("span", "unit-roll", "");
+  roll.dataset.previous = formatTemperature(value, previousUnit);
+  roll.append(createElement("span", "unit-reading", reading));
+  element.replaceChildren(roll);
+}
+
+// Use the same unit transition for both current readings.
+function renderCurrentTemperatures(current, previousUnit) {
+  renderTemperature(currentTemperature, current.temperature_2m, previousUnit);
+  renderTemperature(feelsLike, current.apparent_temperature, previousUnit);
 }
 
 // Render current weather information for the selected city.
@@ -434,7 +438,7 @@ function createWeatherSymbol(symbol) {
 }
 
 // Create a forecast card for a single day.
-function createForecastCard(day, today) {
+function createForecastCard(day, today, previousUnit) {
   const card = document.createElement("article");
   card.className = "forecast-card";
   const isToday = day.date === today;
@@ -455,20 +459,12 @@ function createForecastCard(day, today) {
   icon.setAttribute("aria-label", condition.description);
   icon.title = condition.description;
 
-  const maxTemperature = createElement(
-    "span",
-    "forecast-max",
-    formatTemperature(day.maxTemperature),
-  );
-
+  const maxTemperature = createElement("span", "forecast-max", "");
+  renderTemperature(maxTemperature, day.maxTemperature, previousUnit);
   maxTemperature.prepend(createElement("span", "visually-hidden", "بیشترین دما: "));
 
-  const minTemperature = createElement(
-    "span",
-    "forecast-min",
-    formatTemperature(day.minTemperature),
-  );
-
+  const minTemperature = createElement("span", "forecast-min", "");
+  renderTemperature(minTemperature, day.minTemperature, previousUnit);
   minTemperature.prepend(createElement("span", "visually-hidden", "کمترین دما: "));
 
   const rain = createElement(
@@ -499,15 +495,15 @@ function createForecastCard(day, today) {
 }
 
 // Render all seven daily forecast cards.
-function renderForecast(data, today, animate = false) {
+function renderForecast(data, today, previousUnit) {
   const days = parseDailyForecast(data.daily);
 
   forecastList.replaceChildren();
 
   // Append each day in chronological order.
   for (const [index, day] of days.entries()) {
-    const card = createForecastCard(day, today);
-    if (animate) {
+    const card = createForecastCard(day, today, previousUnit);
+    if (previousUnit) {
       card.classList.add("forecast-card--unit-change");
       card.style.setProperty("--day-index", index);
     }
@@ -739,15 +735,15 @@ function celsiusToFahrenheit(value) {
 }
 
 // Format a Celsius value using the selected temperature unit.
-function formatTemperature(value) {
+function formatTemperature(value, unit = temperatureUnit) {
   if (!Number.isFinite(value)) {
     return "—";
   }
 
   const temperature =
-    temperatureUnit === "F" ? celsiusToFahrenheit(value) : value;
+    unit === "F" ? celsiusToFahrenheit(value) : value;
 
-  return `${temperature.toFixed(1)}°${temperatureUnit}`;
+  return `${temperature.toFixed(1)}°${unit}`;
 }
 
 // Persist the user's selected temperature unit.
@@ -771,14 +767,15 @@ updateUnitToggle();
 
 // Switch temperature units and re-render existing weather data.
 function toggleTemperatureUnit() {
+  const previousUnit = temperatureUnit;
   temperatureUnit = temperatureUnit === "C" ? "F" : "C";
 
   saveTemperatureUnit();
   updateUnitToggle();
 
   if (displayedWeather) {
-    renderCurrentTemperatures(displayedWeather.data.current, true);
-    renderForecast(displayedWeather.data, displayedCityDate, true);
+    renderCurrentTemperatures(displayedWeather.data.current, previousUnit);
+    renderForecast(displayedWeather.data, displayedCityDate, previousUnit);
   }
 }
 
