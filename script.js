@@ -91,11 +91,16 @@ searchForm.addEventListener("submit", handleSearchSubmit);
 
 // Currently selected city.
 let selectedCity = null;
+let displayedWeather = null;
+let displayedCityDate;
+let weatherClockTimer;
 
 // Clear the displayed weather and its associated state.
 function clearDisplayedWeather() {
   selectedCity = null;
-  currentWeatherData = null;
+  displayedWeather = null;
+  displayedCityDate = undefined;
+  clearTimeout(weatherClockTimer);
   weatherCard.hidden = true;
   forecastSection.hidden = true;
   weatherScene.className = "weather-scene";
@@ -129,9 +134,8 @@ async function selectCity(city) {
     const result = await getWeatherWithCache(city);
 
     renderCurrentWeather(city, result.data);
-    renderForecast(result.data);
-    renderCacheStatus(result);
-    currentWeatherData = result.data;
+    displayedWeather = result;
+    refreshWeatherClock();
     addRecentCity(city);
     renderRecentCities();
 
@@ -348,6 +352,28 @@ function applyWeatherTheme(isDay, scene) {
 const forecastSection = document.getElementById("forecast-section");
 const forecastList = document.getElementById("forecast-list");
 
+// Forecast dates are Gregorian calendar dates in the city's time zone.
+function getCityDate(data, city, now) {
+  for (const zone of [data.timezone, city.timezone]) {
+    if (typeof zone !== "string" || !zone) continue;
+
+    try {
+      return new Intl.DateTimeFormat("sv-SE", {
+        timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit",
+      }).format(now);
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+    }
+  }
+
+  // Older responses may provide only an offset, or no location time at all.
+  const offset = data.utc_offset_seconds;
+  if (Number.isFinite(offset) && Math.abs(offset) <= 86400) {
+    return new Date(now + offset * 1000).toISOString().slice(0, 10);
+  }
+  return null;
+}
+
 // Convert a forecast date to its Persian weekday name.
 function getWeekdayName(date) {
   return new Date(date).toLocaleDateString("fa-IR", {
@@ -395,16 +421,18 @@ function createWeatherSymbol(symbol) {
 }
 
 // Create a forecast card for a single day.
-function createForecastCard(day, index) {
+function createForecastCard(day, today) {
   const card = document.createElement("article");
   card.className = "forecast-card";
+  const isToday = day.date === today;
+  if (isToday) card.setAttribute("aria-current", "date");
 
   const condition = getWeatherCondition(day.weatherCode);
 
   const dayName = createElement(
     "h3",
     "forecast-day",
-    index === 0 ? "امروز" : getWeekdayName(day.date),
+    isToday ? "امروز" : getWeekdayName(day.date),
   );
 
   const icon = createElement("span", "forecast-icon", "");
@@ -458,17 +486,15 @@ function createForecastCard(day, index) {
 }
 
 // Render all seven daily forecast cards.
-function renderForecast(data) {
+function renderForecast(data, today) {
   const days = parseDailyForecast(data.daily);
 
   forecastList.replaceChildren();
 
   // Append each day in chronological order.
-  days.forEach((day, index) => {
-    const card = createForecastCard(day, index);
-
-    forecastList.appendChild(card);
-  });
+  for (const day of days) {
+    forecastList.appendChild(createForecastCard(day, today));
+  }
 
   forecastSection.hidden = false;
 }
@@ -575,11 +601,6 @@ function getWeatherCache(city) {
   }
 }
 
-// Calculate the age of a cache entry in minutes.
-function getCacheAge(timestamp) {
-  return Math.max(0, Math.floor((Date.now() - timestamp) / 60000));
-}
-
 // Check whether a cache entry is still valid.
 function isCacheValid(entry) {
   if (!entry) {
@@ -595,23 +616,44 @@ function isCacheValid(entry) {
 const cacheStatus = document.getElementById("cache-status");
 
 // Display the weather source when it is cached, stale, or simulated.
-function renderCacheStatus(result) {
-  if (result.source === "cache") {
-    const age = getCacheAge(result.timestamp);
-
-    cacheStatus.textContent = `داده از حافظه موقت، دریافت‌شده ${age} دقیقه پیش`;
-  } else if (result.source === "stale") {
-    const age = getCacheAge(result.timestamp);
-
-    cacheStatus.textContent = `⚠️ داده قدیمی، دریافت‌شده ${age} دقیقه پیش؛ سرویس هواشناسی در دسترس نیست.`;
+function renderCacheStatus(result, now) {
+  let text = "";
+  if (result.source === "cache" || result.source === "stale") {
+    const age = Math.max(0, Math.floor((now - result.timestamp) / 60000));
+    text = result.source === "stale"
+      ? `⚠️ داده قدیمی، دریافت‌شده ${age} دقیقه پیش؛ سرویس هواشناسی در دسترس نیست.`
+      : `داده از حافظه موقت، دریافت‌شده ${age} دقیقه پیش`;
   } else if (result.source === "mock") {
-    cacheStatus.textContent = "دادهٔ آزمایشی";
-  } else {
-    cacheStatus.textContent = "";
+    text = "دادهٔ آزمایشی";
   }
 
+  if (cacheStatus.textContent !== text) cacheStatus.textContent = text;
   cacheStatus.classList.toggle("stale", result.source === "stale");
 }
+
+// Refresh at the next clock minute or cache-age boundary, whichever comes first.
+function refreshWeatherClock() {
+  clearTimeout(weatherClockTimer);
+  if (!displayedWeather) return;
+
+  const now = Date.now();
+  const today = getCityDate(displayedWeather.data, selectedCity, now);
+  if (displayedCityDate !== today) {
+    renderForecast(displayedWeather.data, today);
+    displayedCityDate = today;
+  }
+  renderCacheStatus(displayedWeather, now);
+
+  if (document.hidden) return;
+  let delay = 60000 - now % 60000;
+  if (Number.isFinite(displayedWeather.timestamp)) {
+    const age = Math.max(0, now - displayedWeather.timestamp);
+    delay = Math.min(delay, 60000 - age % 60000);
+  }
+  weatherClockTimer = setTimeout(refreshWeatherClock, delay);
+}
+
+document.addEventListener("visibilitychange", refreshWeatherClock);
 
 // Retrieve weather data with a stale cache fallback.
 async function getWeatherWithCache(city) {
@@ -690,9 +732,6 @@ function formatTemperature(value) {
   return `${temperature.toFixed(1)}°${temperatureUnit}`;
 }
 
-// Currently displayed weather response.
-let currentWeatherData = null;
-
 // Persist the user's selected temperature unit.
 function saveTemperatureUnit() {
   try {
@@ -719,9 +758,9 @@ function toggleTemperatureUnit() {
   saveTemperatureUnit();
   updateUnitToggle();
 
-  if (selectedCity && currentWeatherData) {
-    renderCurrentWeather(selectedCity, currentWeatherData);
-    renderForecast(currentWeatherData);
+  if (displayedWeather) {
+    renderCurrentWeather(selectedCity, displayedWeather.data);
+    renderForecast(displayedWeather.data, displayedCityDate);
   }
 }
 

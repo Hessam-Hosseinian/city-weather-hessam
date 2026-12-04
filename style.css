@@ -1323,8 +1323,8 @@ a:focus-visible {
   border-radius: var(--radius);
 }
 
-/* Give the first day a subtle anchor without changing the grid. */
-.forecast-card:first-child {
+/* Highlight the city's current day wherever it falls in the forecast. */
+.forecast-card[aria-current="date"] {
   border-color: var(--control-border);
   background: var(--day-surface);
 }
