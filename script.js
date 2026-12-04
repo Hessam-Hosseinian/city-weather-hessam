@@ -98,7 +98,7 @@ function clearDisplayedWeather() {
   currentWeatherData = null;
   weatherCard.hidden = true;
   forecastSection.hidden = true;
-  weatherScene.hidden = true;
+  weatherScene.className = "weather-scene";
   cacheStatus.textContent = "";
   cacheStatus.classList.remove("stale");
 }
@@ -342,8 +342,6 @@ function applyWeatherTheme(isDay, scene) {
   if (weatherScene.className !== sceneClasses) {
     weatherScene.className = sceneClasses;
   }
-
-  weatherScene.hidden = false;
 }
 
 // Seven-day forecast elements.
